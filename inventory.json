@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-20T17:14:57.624Z",
+  "lastUpdated": "2026-12-03T15:14:29.353Z",
   "vehicles": [
     {
       "vin": "1GYS3CKJ4KR353468",
@@ -52,7 +52,7 @@
         "blob:03210BF-20.jpg",
         "blob:03210BF-21.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -102,7 +102,7 @@
         "blob:03525BF-13.jpg",
         "blob:03525BF-14.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -155,7 +155,7 @@
         "blob:03493-16.jpg",
         "blob:03493-17.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -209,7 +209,7 @@
         "blob:03466BF-17.jpg",
         "blob:03466BF-18.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -264,7 +264,7 @@
         "blob:03471-18.jpg",
         "blob:03471-19.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -316,7 +316,7 @@
         "blob:03474BF-15.jpg",
         "blob:03474BF-16.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -367,7 +367,7 @@
         "blob:03262BF-14.jpg",
         "blob:03262BF-15.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -425,7 +425,7 @@
         "blob:03458BF-21.jpg",
         "blob:03458BF-22.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -477,7 +477,7 @@
         "blob:02223-15.jpg",
         "blob:02223-16.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -535,7 +535,7 @@
         "blob:03480BF-21.jpg",
         "blob:03480BF-22.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -592,7 +592,7 @@
         "blob:03429BF-20.jpg",
         "blob:03429BF-21.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -604,7 +604,7 @@
       "year": 2008,
       "make": "Ford",
       "model": "F-250",
-      "trim": "FX4 Crew Cab",
+      "trim": "King Ranch",
       "engine": "6.40L V8",
       "transmission": "Automatic",
       "drivetrain": "4WD",
@@ -645,7 +645,7 @@
         "blob:03238BF-16.jpg",
         "blob:03238BF-17.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -703,7 +703,7 @@
         "blob:03388BF-21.jpg",
         "blob:03388BF-22.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -759,7 +759,7 @@
         "blob:03336-19.jpg",
         "blob:03336-20.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -818,7 +818,7 @@
         "blob:03334BF-22.jpg",
         "blob:03334BF-23.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -875,7 +875,7 @@
         "blob:03293BF-20.jpg",
         "blob:03293BF-21.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -930,7 +930,7 @@
         "blob:03274BF-18.jpg",
         "blob:03274BF-19.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -984,7 +984,7 @@
         "blob:03217-17.jpg",
         "blob:03217-18.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1038,7 +1038,7 @@
         "blob:03309BF-17.jpg",
         "blob:03309BF-18.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1093,7 +1093,7 @@
         "blob:03275BF-18.jpg",
         "blob:03275BF-19.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1142,7 +1142,7 @@
         "blob:03283BF-12.jpg",
         "blob:03283BF-13.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1194,7 +1194,7 @@
         "blob:1GKS1CKJXKR296127-15.jpg",
         "blob:1GKS1CKJXKR296127-16.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1247,7 +1247,7 @@
         "blob:02942BF-16.jpg",
         "blob:02942BF-17.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1314,7 +1314,7 @@
         "VEHICLE-1GTP9EED1MZ234288-13.jpg",
         "VEHICLE-1GTP9EED1MZ234288-14.jpg"
       ],
-      "dateAdded": "2026-11-20",
+      "dateAdded": "2026-12-03",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
