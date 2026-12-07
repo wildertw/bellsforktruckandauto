@@ -1,6 +1,57 @@
 {
-  "lastUpdated": "2026-12-03T18:01:12.012Z",
+  "lastUpdated": "2026-12-07T16:02:12.812Z",
   "vehicles": [
+    {
+      "vin": "1GAZGPFG0L1170866",
+      "stockNumber": "03540",
+      "year": 2020,
+      "make": "Chevrolet",
+      "model": "Express",
+      "trim": "LT EXT",
+      "engine": "6L V8",
+      "transmission": "Automatic",
+      "drivetrain": "",
+      "fuelType": "Gasoline",
+      "mpgCity": null,
+      "mpgHighway": null,
+      "mileage": 105191,
+      "price": 19995,
+      "type": "Van",
+      "exteriorColor": "White",
+      "interiorColor": "Gray",
+      "description": "Explore the rugged reliability of this 2020 Chevrolet Express LT EXT, equipped with a powerful 6L V8 engine and boasting 105,191 miles. Perfect for both work and play, this spacious van offers versatility and comfort, making it an excellent choice for your next adventure or business endeavor.",
+      "features": [],
+      "status": "available",
+      "badge": "",
+      "featured": false,
+      "condition": "Used",
+      "titleState": "Clean",
+      "warranty": "Extended Warranty Available",
+      "cylinders": "8",
+      "doors": "4D",
+      "images": [
+        "blob:03540-01.jpg",
+        "blob:03540-02.jpg",
+        "blob:03540-03.jpg",
+        "blob:03540-04.jpg",
+        "blob:03540-05.jpg",
+        "blob:03540-06.jpg",
+        "blob:03540-07.jpg",
+        "blob:03540-08.jpg",
+        "blob:03540-09.jpg",
+        "blob:03540-10.jpg",
+        "blob:03540-11.jpg",
+        "blob:03540-12.jpg",
+        "blob:03540-13.jpg",
+        "blob:03540-14.jpg",
+        "blob:03540-15.jpg"
+      ],
+      "dateAdded": "2026-12-07",
+      "paintCode": "",
+      "oem_scan": null,
+      "photo_roles": [],
+      "color_display": null
+    },
     {
       "vin": "1C4HJXFN6MW624500",
       "stockNumber": "03534BF",
@@ -48,7 +99,7 @@
         "blob:03534BF-16.jpg",
         "blob:03534BF-17.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -104,7 +155,7 @@
         "blob:03511-19.jpg",
         "blob:03511-20.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -160,7 +211,7 @@
         "blob:03408BF-19.jpg",
         "blob:03408BF-20.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -213,7 +264,7 @@
         "blob:03370-16.jpg",
         "blob:03370-17.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -270,7 +321,7 @@
         "blob:03210BF-20.jpg",
         "blob:03210BF-21.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -323,7 +374,7 @@
         "blob:03493-16.jpg",
         "blob:03493-17.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -377,7 +428,7 @@
         "blob:03466BF-17.jpg",
         "blob:03466BF-18.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -432,7 +483,7 @@
         "blob:03471-18.jpg",
         "blob:03471-19.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -484,7 +535,7 @@
         "blob:03474BF-15.jpg",
         "blob:03474BF-16.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -535,7 +586,7 @@
         "blob:03262BF-14.jpg",
         "blob:03262BF-15.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -593,7 +644,7 @@
         "blob:03458BF-21.jpg",
         "blob:03458BF-22.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -645,7 +696,7 @@
         "blob:02223-15.jpg",
         "blob:02223-16.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -703,7 +754,7 @@
         "blob:03480BF-21.jpg",
         "blob:03480BF-22.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -760,7 +811,7 @@
         "blob:03429BF-20.jpg",
         "blob:03429BF-21.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -813,7 +864,7 @@
         "blob:03238BF-16.jpg",
         "blob:03238BF-17.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -869,7 +920,7 @@
         "blob:03336-19.jpg",
         "blob:03336-20.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -928,7 +979,7 @@
         "blob:03334BF-22.jpg",
         "blob:03334BF-23.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -985,7 +1036,7 @@
         "blob:03293BF-20.jpg",
         "blob:03293BF-21.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1040,7 +1091,7 @@
         "blob:03274BF-18.jpg",
         "blob:03274BF-19.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1094,7 +1145,7 @@
         "blob:03309BF-17.jpg",
         "blob:03309BF-18.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1149,7 +1200,7 @@
         "blob:03275BF-18.jpg",
         "blob:03275BF-19.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1198,7 +1249,7 @@
         "blob:03283BF-12.jpg",
         "blob:03283BF-13.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1250,7 +1301,7 @@
         "blob:1GKS1CKJXKR296127-15.jpg",
         "blob:1GKS1CKJXKR296127-16.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1303,7 +1354,7 @@
         "blob:02942BF-16.jpg",
         "blob:02942BF-17.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1370,7 +1421,7 @@
         "VEHICLE-1GTP9EED1MZ234288-13.jpg",
         "VEHICLE-1GTP9EED1MZ234288-14.jpg"
       ],
-      "dateAdded": "2026-12-03",
+      "dateAdded": "2026-12-07",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
