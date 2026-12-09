@@ -1,6 +1,61 @@
 {
-  "lastUpdated": "2026-12-07T16:02:12.812Z",
+  "lastUpdated": "2026-12-09T14:57:51.996Z",
   "vehicles": [
+    {
+      "vin": "5FPYK3F86LB022092",
+      "stockNumber": "03551BF",
+      "year": 2020,
+      "make": "Honda",
+      "model": "Ridgeline",
+      "trim": "BLACK EDITION",
+      "engine": "3.5L V6",
+      "transmission": "Automatic",
+      "drivetrain": "4WD",
+      "fuelType": "Gasoline",
+      "mpgCity": 19,
+      "mpgHighway": 24,
+      "mileage": 89480,
+      "price": 23800,
+      "type": "Truck",
+      "exteriorColor": "Black",
+      "interiorColor": "Black",
+      "description": "Experience the perfect blend of style and utility with this 2020 Honda Ridgeline Black Edition, featuring a powerful 3.5L V6 engine and 89,480 miles on the odometer. With its sleek design, advanced technology, and versatile bed functionality, this rugged yet refined truck is ready for any adventure you have in mind.",
+      "features": [],
+      "status": "available",
+      "badge": "",
+      "featured": false,
+      "condition": "Used",
+      "titleState": "Clean",
+      "warranty": "Extended Warranty Available",
+      "cylinders": "6",
+      "doors": "4D",
+      "images": [
+        "blob:03551BF-01.jpg",
+        "blob:03551BF-02.jpg",
+        "blob:03551BF-03.jpg",
+        "blob:03551BF-04.jpg",
+        "blob:03551BF-05.jpg",
+        "blob:03551BF-06.jpg",
+        "blob:03551BF-07.jpg",
+        "blob:03551BF-08.jpg",
+        "blob:03551BF-09.jpg",
+        "blob:03551BF-10.jpg",
+        "blob:03551BF-11.jpg",
+        "blob:03551BF-12.jpg",
+        "blob:03551BF-13.jpg",
+        "blob:03551BF-14.jpg",
+        "blob:03551BF-15.jpg",
+        "blob:03551BF-16.jpg",
+        "blob:03551BF-17.jpg",
+        "blob:03551BF-18.jpg",
+        "blob:03551BF-19.jpg"
+      ],
+      "dateAdded": "2026-12-09",
+      "paintCode": "",
+      "oem_scan": null,
+      "photo_roles": [],
+      "color_display": null
+    },
     {
       "vin": "1GAZGPFG0L1170866",
       "stockNumber": "03540",
@@ -46,7 +101,7 @@
         "blob:03540-14.jpg",
         "blob:03540-15.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -99,7 +154,7 @@
         "blob:03534BF-16.jpg",
         "blob:03534BF-17.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -155,7 +210,7 @@
         "blob:03511-19.jpg",
         "blob:03511-20.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -211,7 +266,7 @@
         "blob:03408BF-19.jpg",
         "blob:03408BF-20.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -264,7 +319,7 @@
         "blob:03370-16.jpg",
         "blob:03370-17.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -321,7 +376,7 @@
         "blob:03210BF-20.jpg",
         "blob:03210BF-21.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -374,7 +429,7 @@
         "blob:03493-16.jpg",
         "blob:03493-17.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -428,7 +483,7 @@
         "blob:03466BF-17.jpg",
         "blob:03466BF-18.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -483,7 +538,7 @@
         "blob:03471-18.jpg",
         "blob:03471-19.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -535,7 +590,7 @@
         "blob:03474BF-15.jpg",
         "blob:03474BF-16.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -586,7 +641,7 @@
         "blob:03262BF-14.jpg",
         "blob:03262BF-15.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -644,7 +699,7 @@
         "blob:03458BF-21.jpg",
         "blob:03458BF-22.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -696,7 +751,7 @@
         "blob:02223-15.jpg",
         "blob:02223-16.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -754,7 +809,7 @@
         "blob:03480BF-21.jpg",
         "blob:03480BF-22.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -811,7 +866,7 @@
         "blob:03429BF-20.jpg",
         "blob:03429BF-21.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -864,7 +919,7 @@
         "blob:03238BF-16.jpg",
         "blob:03238BF-17.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -920,7 +975,7 @@
         "blob:03336-19.jpg",
         "blob:03336-20.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -979,7 +1034,7 @@
         "blob:03334BF-22.jpg",
         "blob:03334BF-23.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1036,7 +1091,7 @@
         "blob:03293BF-20.jpg",
         "blob:03293BF-21.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1091,7 +1146,7 @@
         "blob:03274BF-18.jpg",
         "blob:03274BF-19.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1145,7 +1200,7 @@
         "blob:03309BF-17.jpg",
         "blob:03309BF-18.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1200,7 +1255,7 @@
         "blob:03275BF-18.jpg",
         "blob:03275BF-19.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1249,7 +1304,7 @@
         "blob:03283BF-12.jpg",
         "blob:03283BF-13.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1301,7 +1356,7 @@
         "blob:1GKS1CKJXKR296127-15.jpg",
         "blob:1GKS1CKJXKR296127-16.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1354,7 +1409,7 @@
         "blob:02942BF-16.jpg",
         "blob:02942BF-17.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1421,7 +1476,7 @@
         "VEHICLE-1GTP9EED1MZ234288-13.jpg",
         "VEHICLE-1GTP9EED1MZ234288-14.jpg"
       ],
-      "dateAdded": "2026-12-07",
+      "dateAdded": "2026-12-09",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
