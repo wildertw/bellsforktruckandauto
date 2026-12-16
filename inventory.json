@@ -1,6 +1,55 @@
 {
-  "lastUpdated": "2026-12-09T14:57:51.996Z",
+  "lastUpdated": "2026-12-16T16:08:59.615Z",
   "vehicles": [
+    {
+      "vin": "1FAHP60A54Y108976",
+      "stockNumber": "03583BF",
+      "year": 2004,
+      "make": "Ford",
+      "model": "Thunderbird",
+      "trim": "Deluxe",
+      "engine": "3.9L V8",
+      "transmission": "Automatic",
+      "drivetrain": "RWD",
+      "fuelType": "Gasoline",
+      "mpgCity": 15,
+      "mpgHighway": 23,
+      "mileage": 114374,
+      "price": 12000,
+      "type": "Car",
+      "exteriorColor": "Silver",
+      "interiorColor": "Tan",
+      "description": "Experience timeless elegance with this 2004 Ford Thunderbird Deluxe, featuring a powerful 3.9L V8 engine and just 114,374 miles on the odometer. This classic coupe combines style and performance, making it a perfect choice for any enthusiast looking to make a statement on the road.",
+      "features": [],
+      "status": "available",
+      "badge": "",
+      "featured": false,
+      "condition": "Used",
+      "titleState": "Clean",
+      "warranty": "Extended Warranty Available",
+      "cylinders": "8",
+      "doors": "2D",
+      "images": [
+        "blob:03583BF-01.jpg",
+        "blob:03583BF-02.jpg",
+        "blob:03583BF-03.jpg",
+        "blob:03583BF-04.jpg",
+        "blob:03583BF-05.jpg",
+        "blob:03583BF-06.jpg",
+        "blob:03583BF-07.jpg",
+        "blob:03583BF-08.jpg",
+        "blob:03583BF-09.jpg",
+        "blob:03583BF-10.jpg",
+        "blob:03583BF-11.jpg",
+        "blob:03583BF-12.jpg",
+        "blob:03583BF-13.jpg"
+      ],
+      "dateAdded": "2026-12-16",
+      "paintCode": "",
+      "oem_scan": null,
+      "photo_roles": [],
+      "color_display": null
+    },
     {
       "vin": "5FPYK3F86LB022092",
       "stockNumber": "03551BF",
@@ -50,7 +99,7 @@
         "blob:03551BF-18.jpg",
         "blob:03551BF-19.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -101,7 +150,7 @@
         "blob:03540-14.jpg",
         "blob:03540-15.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -154,7 +203,7 @@
         "blob:03534BF-16.jpg",
         "blob:03534BF-17.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -210,7 +259,7 @@
         "blob:03511-19.jpg",
         "blob:03511-20.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -266,7 +315,7 @@
         "blob:03408BF-19.jpg",
         "blob:03408BF-20.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -319,7 +368,7 @@
         "blob:03370-16.jpg",
         "blob:03370-17.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -376,7 +425,7 @@
         "blob:03210BF-20.jpg",
         "blob:03210BF-21.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -429,7 +478,7 @@
         "blob:03493-16.jpg",
         "blob:03493-17.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -483,7 +532,7 @@
         "blob:03466BF-17.jpg",
         "blob:03466BF-18.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -538,7 +587,7 @@
         "blob:03471-18.jpg",
         "blob:03471-19.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -590,7 +639,7 @@
         "blob:03474BF-15.jpg",
         "blob:03474BF-16.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -641,7 +690,7 @@
         "blob:03262BF-14.jpg",
         "blob:03262BF-15.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -699,7 +748,7 @@
         "blob:03458BF-21.jpg",
         "blob:03458BF-22.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -751,7 +800,7 @@
         "blob:02223-15.jpg",
         "blob:02223-16.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -809,7 +858,7 @@
         "blob:03480BF-21.jpg",
         "blob:03480BF-22.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -866,7 +915,7 @@
         "blob:03429BF-20.jpg",
         "blob:03429BF-21.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -919,7 +968,7 @@
         "blob:03238BF-16.jpg",
         "blob:03238BF-17.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -975,7 +1024,7 @@
         "blob:03336-19.jpg",
         "blob:03336-20.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1034,7 +1083,7 @@
         "blob:03334BF-22.jpg",
         "blob:03334BF-23.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1091,7 +1140,7 @@
         "blob:03293BF-20.jpg",
         "blob:03293BF-21.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1146,7 +1195,7 @@
         "blob:03274BF-18.jpg",
         "blob:03274BF-19.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1200,7 +1249,7 @@
         "blob:03309BF-17.jpg",
         "blob:03309BF-18.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1255,7 +1304,7 @@
         "blob:03275BF-18.jpg",
         "blob:03275BF-19.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1304,7 +1353,7 @@
         "blob:03283BF-12.jpg",
         "blob:03283BF-13.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1356,7 +1405,7 @@
         "blob:1GKS1CKJXKR296127-15.jpg",
         "blob:1GKS1CKJXKR296127-16.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1409,7 +1458,7 @@
         "blob:02942BF-16.jpg",
         "blob:02942BF-17.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1476,7 +1525,7 @@
         "VEHICLE-1GTP9EED1MZ234288-13.jpg",
         "VEHICLE-1GTP9EED1MZ234288-14.jpg"
       ],
-      "dateAdded": "2026-12-09",
+      "dateAdded": "2026-12-16",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
