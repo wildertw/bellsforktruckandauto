@@ -132,7 +132,7 @@
     <section class="section-pad">
       <div class="container">
         <div class="mw-700 text-center mx-auto">
-          <div class="display-1 fw-bold text-muted opacity-25 mb-3">404</div>
+          <div id="nf-code" class="display-1 fw-bold text-muted opacity-25 mb-3">404</div>
           <p id="nf-body" class="text-muted mb-4" style="font-size:1.1rem;">The page you requested could not be found. It may have been removed, renamed, or the URL may be incorrect. Use the links below to get back on track.</p>
           <div class="d-flex flex-wrap justify-content-center gap-3">
             <a href="/" class="btn btn-danger btn-lg px-4">Back to Homepage</a>
@@ -305,6 +305,7 @@
     document.getElementById('nf-lead').textContent = 'This one found a new owner. Here are similar vehicles still on our lot.';
     document.getElementById('nf-body').textContent = 'The vehicle you were looking for is no longer available. Browse similar vehicles below or see our full inventory.';
     document.title = 'Vehicle Sold | Bells Fork Truck & Auto';
+    document.getElementById('nf-code').hidden = true;
 
     fetch('/inventory.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (data) {
       var list = (data.vehicles || []).filter(function (v) { return v && (!v.status || v.status === 'available'); });
