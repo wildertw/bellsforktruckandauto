@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // generate-form-pages.js — Generate standalone pages for each financing tab
 // Extracts form HTML from financing.html tab panes and creates separate pages:
-//   /schedule-test-drive/index.html,
+//   /financing/index.html, /schedule-test-drive/index.html,
 //   /make-an-offer/index.html, /trade-in-value/index.html, /consignment/index.html
 
 const fs = require('fs');
@@ -21,12 +21,11 @@ const ASSET_PREFIX = '/';
 
 const FORM_PAGES = [
   {
-    // The financing application lives on /financing (financing.html). No standalone page is
-    // written for it: /financing/ resolves to financing.html, so a financing/index.html was
-    // never reachable. The entry stays so the other form pages still cross-link to it.
+    // The financing application people reach is /financing (financing.html): /financing/
+    // resolves there too, so this generated copy isn't reachable. It is still built because it
+    // carries the Tecobi credit-app embed, which is left as is. Cross-links point at /financing.
     slug: 'financing',
     href: '/financing',
-    noPage: true,
     paneId: 'pane-financing',
     title: 'Apply for Auto Financing',
     metaTitle: 'Apply for Auto Financing | Bells Fork Truck & Auto | Greenville, NC',
@@ -323,7 +322,6 @@ function main() {
   console.log('Generating standalone form pages...');
 
   for (const page of FORM_PAGES) {
-    if (page.noPage) continue;
     const formContent = extractPaneContent(financingHTML, page.paneId);
     if (!formContent) {
       console.warn(`  Warning: Could not extract form content for ${page.paneId}`);
@@ -338,7 +336,7 @@ function main() {
     console.log(`  ${page.slug}/index.html — generated`);
   }
 
-  console.log(`Done! Generated ${FORM_PAGES.filter(p => !p.noPage).length} form pages.`);
+  console.log(`Done! Generated ${FORM_PAGES.length} form pages.`);
 }
 
 main();
