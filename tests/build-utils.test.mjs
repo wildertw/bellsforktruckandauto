@@ -15,6 +15,8 @@ const {
   buildLocalImageCandidates,
   resolveImg,
   inferVehicleType,
+  isDieselVehicle,
+  cdnImgAttrs,
 } = require('../build-utils');
 
 describe('escapeHtml', () => {
@@ -118,26 +120,24 @@ describe('buildVDPSlug', () => {
   it('builds correct VDP slug', () => {
     const v = { year: 2020, make: 'ford', model: 'f-150', trim: 'Lariat' };
     const slug = buildVDPSlug(v);
-    expect(slug).toContain('Used');
-    expect(slug).toContain('2020');
-    expect(slug).toContain('Ford');
-    expect(slug).toContain('Greenville-NC-27858');
+    // Lowercase: Netlify serves paths in lowercase
+    expect(slug).toBe('used-2020-ford-f-150-lariat-for-sale-in-greenville-nc-27858');
   });
 });
 
 describe('buildVDPId', () => {
   it('uses stock number when available', () => {
-    expect(buildVDPId({ stockNumber: 'D2601' })).toBe('D2601');
+    expect(buildVDPId({ stockNumber: 'D2601' })).toBe('d2601');
   });
 
   it('strips non-alphanumeric characters', () => {
-    expect(buildVDPId({ stockNumber: 'D-26/01' })).toBe('D2601');
+    expect(buildVDPId({ stockNumber: 'D-26/01' })).toBe('d2601');
   });
 
   it('falls back to VIN, then id', () => {
-    expect(buildVDPId({ vin: 'ABC123' })).toBe('ABC123');
+    expect(buildVDPId({ vin: 'ABC123' })).toBe('abc123');
     expect(buildVDPId({ id: '99' })).toBe('99');
-    expect(buildVDPId({})).toBe('NA');
+    expect(buildVDPId({})).toBe('na');
   });
 });
 
@@ -145,7 +145,8 @@ describe('buildVDPPath', () => {
   it('builds correct VDP path', () => {
     const v = { stockNumber: 'D2601', year: 2020, make: 'ford', model: 'f-150' };
     const p = buildVDPPath(v);
-    expect(p).toMatch(/^\/vdp\/D2601\/.+\/$/);
+    expect(p).toMatch(/^\/vdp\/d2601\/.+\/$/);
+    expect(p).toBe(p.toLowerCase());
   });
 });
 
@@ -206,8 +207,13 @@ describe('inferVehicleType', () => {
     expect(inferVehicleType({ model: 'Civic' })).toBe('car');
   });
 
-  it('identifies diesel by fuel type', () => {
-    expect(inferVehicleType({ model: 'F-250', fuelType: 'Diesel' })).toBe('diesel');
+  it('files a diesel by body style, not fuel', () => {
+    expect(inferVehicleType({ model: 'F-250', fuelType: 'Diesel' })).toBe('truck');
+    expect(inferVehicleType({ type: 'Diesel', model: 'Colorado', fuelType: 'Diesel' })).toBe('truck');
+  });
+
+  it('treats a full-size SUV filed as a truck as an SUV', () => {
+    expect(inferVehicleType({ type: 'Truck', model: 'Tahoe' })).toBe('suv');
   });
 
   it('preserves explicit non-used type', () => {
@@ -234,5 +240,26 @@ describe('buildLocalImageCandidates', () => {
   it('returns empty for empty input', () => {
     expect(buildLocalImageCandidates('')).toEqual([]);
     expect(buildLocalImageCandidates(null)).toEqual([]);
+  });
+});
+
+describe('isDieselVehicle', () => {
+  it('matches by fuel type or a "Diesel" type field', () => {
+    expect(isDieselVehicle({ fuelType: 'Diesel' })).toBe(true);
+    expect(isDieselVehicle({ type: 'Diesel', fuelType: '' })).toBe(true);
+    expect(isDieselVehicle({ type: 'Truck', fuelType: 'Gasoline' })).toBe(false);
+  });
+});
+
+describe('cdnImgAttrs', () => {
+  it('sends uploaded photos through the image CDN with a fallback', () => {
+    const attrs = cdnImgAttrs('photos/X1-01.jpg', 400);
+    expect(attrs).toContain('src="/.netlify/images?url=%2Fphotos%2FX1-01.jpg&amp;w=400&amp;q=75"');
+    expect(attrs).toContain("this.src='/photos/X1-01.jpg'");
+  });
+
+  it('leaves remote and asset images alone', () => {
+    expect(cdnImgAttrs('https://res.cloudinary.com/a.jpg', 400)).toBe('src="https://res.cloudinary.com/a.jpg"');
+    expect(cdnImgAttrs('/assets/vehicles/a.jpg', 400)).toBe('src="/assets/vehicles/a.jpg"');
   });
 });

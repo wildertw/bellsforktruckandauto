@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { SITE_URL, buildVDPPath, loadAvailableVehicles } = require('./build-utils');
+const { CATEGORIES, isLive } = require('./generate-category-pages');
 const { loadPublishedBlogPosts } = require('./blog-source');
 const { postUrl } = require('./prerender-blog');
 const {
@@ -27,7 +28,7 @@ const STATIC_PAGES = [
   { loc: '/used-suvs-greenville-nc/', changefreq: 'daily', priority: '0.9', sources: CATEGORY_SRC, inventory: true },
   { loc: '/used-cars-greenville-nc/', changefreq: 'daily', priority: '0.9', sources: CATEGORY_SRC, inventory: true },
   { loc: '/used-diesel-trucks-greenville-nc/', changefreq: 'daily', priority: '0.9', sources: CATEGORY_SRC, inventory: true },
-  { loc: '/financing/', changefreq: 'monthly', priority: '0.8', sources: FORM_SRC },
+  { loc: '/financing', changefreq: 'monthly', priority: '0.8', sources: ['financing.html'] },
   { loc: '/schedule-test-drive/', changefreq: 'monthly', priority: '0.8', sources: FORM_SRC },
   { loc: '/make-an-offer/', changefreq: 'monthly', priority: '0.8', sources: FORM_SRC },
   { loc: '/trade-in-value/', changefreq: 'monthly', priority: '0.8', sources: FORM_SRC },
@@ -36,7 +37,6 @@ const STATIC_PAGES = [
   { loc: '/about', changefreq: 'monthly', priority: '0.7', sources: ['about.html'] },
   { loc: '/reviews', changefreq: 'weekly', priority: '0.7', sources: ['reviews.html'] },
   { loc: '/blog', changefreq: 'weekly', priority: '0.7', sources: ['blog.html'], blog: true },
-  { loc: '/privacy', changefreq: 'yearly', priority: '0.3', sources: ['privacy.html'] },
 ];
 
 function escapeXml(str) {
@@ -84,6 +84,14 @@ async function main() {
       page.blog ? newestPost : null
     );
     add(page.loc, page.changefreq, page.priority, lastmod);
+  }
+
+  // Add make/model landing pages that have vehicles in stock (empty ones are noindexed)
+  const listed = new Set(STATIC_PAGES.map(p => p.loc));
+  for (const cat of CATEGORIES) {
+    const loc = `/${cat.slug}/`;
+    if (listed.has(loc) || !isLive(cat, vehicles)) continue;
+    add(loc, 'daily', '0.8', latest(lastCommitDate(CATEGORY_SRC), inventoryDates.listing));
   }
 
   // Add VDP pages: date this vehicle's inventory record last changed

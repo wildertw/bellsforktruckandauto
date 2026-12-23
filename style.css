@@ -2183,3 +2183,7 @@ html {
   .tecobi-cta-band .btn { flex: 1 1 auto; }
   .tecobi-embed-wrap { height: 560px; min-height: 560px; }
 }
+
+/* Elements toggled with the hidden attribute (build-time Popular Makes/Models, 404 sold-vehicle
+   panel) must stay hidden even when a class gives them a display value. */
+[hidden] { display: none !important; }

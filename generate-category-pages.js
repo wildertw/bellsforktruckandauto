@@ -10,8 +10,8 @@ const {
   SITE_URL, DEALER_NAME, DEALER_PHONE, DEALER_PHONE_TEL, DEALER_SMS_TEL,
   DEALER_ADDRESS, DEALER_STREET, DEALER_CITY, DEALER_STATE, DEALER_ZIP,
   DEALER_LAT, DEALER_LNG,
-  escapeHtml, escapeAttr, titleCase,
-  buildVDPPath, resolveImg, loadAvailableVehicles,
+  escapeHtml, escapeAttr, titleCase, identityBarHTML,
+  buildVDPPath, resolveImg, cdnImgAttrs, loadAvailableVehicles, isDieselVehicle, inferVehicleType,
   tecobiWidgetTag, TECOBI_QUICK_QUALIFY,
 } = require('./build-utils');
 
@@ -82,7 +82,7 @@ const CATEGORIES = [
   },
   {
     slug: 'used-diesel-trucks-greenville-nc',
-    filterType: 'diesel',
+    filterFn: v => isDieselVehicle(v),
     title: 'Used Diesel Trucks for Sale in Greenville, NC',
     metaTitle: 'Used Diesel Trucks for Sale in Greenville, NC | Bells Fork Truck & Auto',
     metaDesc: 'Shop used diesel trucks at Bells Fork Truck & Auto in Greenville, NC. Powerstroke, Duramax, Cummins diesels. Built for towing and work. Call (252) 496-0005.',
@@ -182,6 +182,25 @@ const CATEGORIES = [
     ],
   },
   {
+    slug: 'used-ram-trucks-greenville-nc',
+    filterFn: v => v.make && ['ram', 'dodge'].includes(v.make.toLowerCase()) && inferVehicleType(v) === 'truck',
+    title: 'Used RAM Trucks for Sale in Greenville, NC',
+    metaTitle: 'Used RAM Trucks for Sale in Greenville, NC | Bells Fork Truck & Auto',
+    metaDesc: 'Shop used RAM 1500 and RAM 2500 trucks, including Cummins diesels, at Bells Fork Truck & Auto in Greenville, NC. Inspected, fairly priced. Call (252) 496-0005.',
+    h1: 'Used RAM Trucks for Sale in Greenville, NC',
+    intro: 'Looking for a used RAM truck in the Greenville, NC area? Bells Fork Truck & Auto stocks pre-owned RAM 1500 half-tons and RAM 2500 heavy-duty pickups, including Cummins diesels. Every RAM on our lot is inspected and priced fairly. Browse our current selection below.',
+    whyBuyH2: 'Why Buy a Used RAM from Bells Fork?',
+    whyBuyContent: `<p>RAM trucks are known for a comfortable ride, strong towing and some of the nicest interiors in the pickup class. The RAM 1500 with the 5.7L HEMI V8 is a capable daily driver and weekend hauler, while the RAM 2500 with the 6.7L Cummins turbo diesel is built for heavy towing on farms and job sites across Pitt County.</p>
+<p>Every RAM is inspected before it reaches our lot. We check the engine, transmission, frame, brakes, 4x4 system and, on diesels, the turbo and exhaust after-treatment.</p>
+<p>Financing is available for all credit situations. Visit us at 3840 Charles Blvd, Greenville, NC 27858 or call <a href="tel:+12524960005">(252) 496-0005</a> to schedule a test drive.</p>`,
+    faqs: [
+      { q: 'Do you carry RAM 1500 and RAM 2500 trucks?', a: 'Yes. We stock both the half-ton RAM 1500 and the heavy-duty RAM 2500 as they become available. Check our current inventory for the latest selection.' },
+      { q: 'Do you have Cummins diesel RAM trucks?', a: 'We regularly carry RAM 2500 trucks with the 6.7L Cummins turbo diesel. Call (252) 496-0005 to ask about current diesel stock.' },
+      { q: 'Are your RAM trucks inspected?', a: 'Every RAM goes through a multi-point inspection covering the engine, transmission, frame, brakes and drivetrain before listing.' },
+      { q: 'Do you offer financing on RAM trucks?', a: 'Yes. We offer financing for all credit situations. Apply online or visit us at 3840 Charles Blvd, Greenville, NC 27858.' },
+    ],
+  },
+  {
     slug: 'used-chevrolet-camaro-greenville-nc',
     filterFn: v => v.make && v.make.toLowerCase() === 'chevrolet' && v.model && v.model.toLowerCase().includes('camaro'),
     title: 'Used Chevrolet Camaro for Sale in Greenville, NC',
@@ -214,7 +233,7 @@ function buildCard(v) {
   const mainImage = v.images && v.images.length > 0 ? String(v.images[0]).trim() : '';
   const resolvedSrc = resolveImg(mainImage, ASSET_PREFIX);
 
-  const applyHref = `${ASSET_PREFIX}financing.html?tab=financing&vehicle=${encodeURIComponent(vehicleLabel)}&stock=${encodeURIComponent(v.stockNumber || '')}&price=${encodeURIComponent(String(v.price ?? ''))}#applications`;
+  const applyHref = `${ASSET_PREFIX}financing?tab=financing&vehicle=${encodeURIComponent(vehicleLabel)}&stock=${encodeURIComponent(v.stockNumber || '')}&price=${encodeURIComponent(String(v.price ?? ''))}#applications`;
   const inquireHref = `${ASSET_PREFIX}contact.html?vehicle=${encodeURIComponent(vehicleLabel)}&stock=${encodeURIComponent(v.stockNumber || '')}#appointment`;
 
   const mpgDisplay = v.mpgCity && v.mpgHighway
@@ -231,7 +250,7 @@ function buildCard(v) {
 
   const imgHtml = mainImage
     ? `<a href="${vdpUrl}" aria-label="View ${escapeAttr(vehicleLabel)} details">
-        <img src="${escapeAttr(resolvedSrc)}"
+        <img ${cdnImgAttrs(resolvedSrc, 600)}
              alt="${escapeAttr(vehicleLabel)}"
              class="card-img-top"
              width="400" height="220"
@@ -308,17 +327,29 @@ function buildItemListSchema(vehicles, category) {
   }, null, 2);
 }
 
+/** Vehicles that belong on a category page. */
+function vehiclesFor(cat, vehicles) {
+  return cat.filterFn
+    ? vehicles.filter(cat.filterFn)
+    : vehicles.filter(v => v._inferredType === cat.filterType);
+}
+
+// The four body-style / fuel pages always stay indexed and linked; a make or model page with
+// nothing in stock is noindexed and left out of links until it has vehicles again.
+const CORE_SLUGS = new Set(['used-trucks-greenville-nc', 'used-suvs-greenville-nc', 'used-cars-greenville-nc', 'used-diesel-trucks-greenville-nc']);
+function isLive(cat, vehicles) {
+  return CORE_SLUGS.has(cat.slug) || vehiclesFor(cat, vehicles).length > 0;
+}
+
 // ── Generate full page HTML ──
 
 function generateCategoryPage(cat, vehicles, allCategories) {
-  const filtered = cat.filterFn
-    ? vehicles.filter(cat.filterFn)
-    : vehicles.filter(v => v._inferredType === cat.filterType);
+  const filtered = vehiclesFor(cat, vehicles);
   filtered.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
 
   const cardsHTML = filtered.map(v => buildCard(v)).join('\n');
   const crossLinks = allCategories
-    .filter(c => c.slug !== cat.slug)
+    .filter(c => c.slug !== cat.slug && isLive(c, vehicles))
     .map(c => `<a href="/${c.slug}/" class="cross-link-btn">${c.title.replace(' in Greenville, NC', '')}</a>`)
     .join('');
 
@@ -338,7 +369,7 @@ function generateCategoryPage(cat, vehicles, allCategories) {
   <meta name="description" content="${escapeAttr(cat.metaDesc)}">
   <link rel="canonical" href="${SITE_URL}/${cat.slug}/">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="${isLive(cat, vehicles) ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'}">
   <meta name="geo.region" content="US-NC">
   <meta name="geo.placename" content="${DEALER_CITY}, North Carolina">
   <meta name="geo.position" content="${DEALER_LAT};${DEALER_LNG}">
@@ -362,32 +393,7 @@ ${buildFAQSchema(cat.faqs)}
 </head>
 <body>
 
-  <!-- IDENTITY BAR -->
-  <div class="site-identity-bar" style="background:#f8f8f8;border-bottom:1px solid #eee;">
-    <div class="container">
-      <div class="d-flex align-items-center justify-content-between flex-wrap py-2">
-        <a href="${ASSET_PREFIX}index.html" style="min-width:160px;">
-          <span class="fw-bold" style="font-size:1.15rem;color:#111;">${DEALER_NAME}</span>
-        </a>
-        <a href="${ASSET_PREFIX}index.html" class="d-none d-md-block"
-           style="position:absolute;left:50%;transform:translateX(-50%);">
-          <img src="${ASSET_PREFIX}assets/logo.png" height="68" alt="${DEALER_NAME} Logo">
-        </a>
-        <div class="text-end ms-auto" style="min-width:160px;">
-          <a href="tel:${DEALER_PHONE_TEL}" class="text-decoration-none fw-bold d-flex align-items-center justify-content-end gap-2" style="font-size:1.2rem;color:#111;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
-            ${DEALER_PHONE}
-          </a>
-          <a href="https://maps.google.com/?q=3840+Charles+Blvd+Greenville+NC" target="_blank"
-             class="text-decoration-none text-muted d-flex align-items-start justify-content-end gap-1 mt-1" style="font-size:.82rem;line-height:1.5;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="flex-shrink-0 mt-1" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-            <span>${DEALER_STREET}<br>${DEALER_CITY}, ${DEALER_STATE} ${DEALER_ZIP}</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
+${identityBarHTML(ASSET_PREFIX)}
   <!-- NAV BAR -->
   <header class="sticky-top" role="banner" style="z-index:1030;">
     <nav class="navbar navbar-expand-lg navbar-dark py-0" style="background:#111111;">
@@ -400,7 +406,7 @@ ${buildFAQSchema(cat.faqs)}
           <ul class="navbar-nav align-items-lg-center">
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink active" href="/inventory">Inventory</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}about.html">About</a></li>
-            <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}financing.html">Financing</a></li>
+            <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}financing">Financing</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="/pre-qualify-no-ssn-required/">Pre-Qualify No SSN</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}contact.html#visit">Contact</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}reviews.html">Reviews</a></li>
@@ -479,7 +485,7 @@ ${buildFAQSchema(cat.faqs)}
       <div class="container">
         <h2 class="h4 fw-bold mb-2">Ready to Finance Your Next Vehicle?</h2>
         <p class="text-white-50 mb-4">All credit situations welcome. Quick online application with same-day response.</p>
-        <a href="${ASSET_PREFIX}financing/" class="btn btn-accent btn-lg">Apply for Financing</a>
+        <a href="${ASSET_PREFIX}financing" class="btn btn-accent btn-lg">Apply for Financing</a>
       </div>
     </section>
 
@@ -538,7 +544,7 @@ ${buildFAQSchema(cat.faqs)}
             <li class="mb-2"><a href="/used-cars-greenville-nc/" class="text-white-50 text-decoration-none footer-link">Used Cars</a></li>
             <li class="mb-2"><a href="/used-diesel-trucks-greenville-nc/" class="text-white-50 text-decoration-none footer-link">Diesel Trucks</a></li>
             <li class="mb-2"><a href="/inventory" class="text-white-50 text-decoration-none footer-link">All Inventory</a></li>
-            <li class="mb-2"><a href="${ASSET_PREFIX}financing.html" class="text-white-50 text-decoration-none footer-link">Financing</a></li>
+            <li class="mb-2"><a href="${ASSET_PREFIX}financing" class="text-white-50 text-decoration-none footer-link">Financing</a></li>
             <li class="mb-2"><a href="/pre-qualify-no-ssn-required/" class="text-white-50 text-decoration-none footer-link">Pre-Qualify No SSN</a></li>
           </ul>
         </div>
@@ -594,13 +600,13 @@ function main() {
     const filePath = path.join(dirPath, 'index.html');
     fs.writeFileSync(filePath, html, 'utf-8');
 
-    const count = cat.filterFn
-      ? vehicles.filter(cat.filterFn).length
-      : vehicles.filter(v => v._inferredType === cat.filterType).length;
+    const count = vehiclesFor(cat, vehicles).length;
     console.warn(`  ${cat.slug}/index.html — ${count} vehicles`);
   }
 
   console.warn(`Done! Generated ${CATEGORIES.length} category pages.`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { CATEGORIES, vehiclesFor, isLive };

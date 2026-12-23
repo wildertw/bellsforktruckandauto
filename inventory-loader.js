@@ -13,9 +13,13 @@ class InventoryLoader {
 
   static normalizeType(t, v) {
     const raw = String(t || '').toLowerCase().trim();
+    // An SUV model wins over the type field (a Tahoe filed as "Truck" is still an SUV)
+    if (v && InventoryLoader.SUV_MODELS.test((v.model || '') + ' ' + (v.trim || ''))) return 'suv';
     if (raw === 'truck' || raw === 'pickup') return 'truck';
     if (raw === 'suv' || raw === 'crossover') return 'suv';
     if (raw === 'car' || raw === 'sedan' || raw === 'coupe') return 'car';
+    // Diesel is a fuel: a diesel pickup filed as "Diesel" still belongs under Trucks
+    if (raw === 'diesel' && v && InventoryLoader.TRUCK_MODELS.test((v.model || '') + ' ' + (v.trim || ''))) return 'truck';
     if (raw === 'diesel') return 'diesel';
     if (v) {
       const model = (v.model || '') + ' ' + (v.trim || '');
@@ -53,7 +57,8 @@ class InventoryLoader {
     const trim  = (v.trim  || '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
     const slug  = `Used-${v.year}-${make}-${model}${trim ? '-' + trim : ''}-for-sale-in-Greenville-NC-27858`;
     const id    = (v.stockNumber || v.vin || v.id || '').toString().replace(/[^a-z0-9]/gi, '');
-    return `/vdp/${id}/${slug}/`;
+    // Lowercase to match the built pages (Netlify serves paths in lowercase)
+    return `/vdp/${id}/${slug}/`.toLowerCase();
   }
 
   // Load inventory from JSON
@@ -108,6 +113,14 @@ class InventoryLoader {
     if (img.startsWith('http')) return img;
     if (img.startsWith('blob:')) return 'photos/' + img.slice(5);
     return 'assets/vehicles/' + img;
+  }
+
+  // Uploaded photos are full phone size: ask Netlify Image CDN for a resized copy.
+  photoSrc(img, width) {
+    if (img && img.startsWith('blob:')) {
+      return `/.netlify/images?url=${encodeURIComponent('/photos/' + img.slice(5))}&w=${width}&q=75`;
+    }
+    return this.resolveImageUrl(img);
   }
 
   getMostRecent(vehicles) {
@@ -434,7 +447,7 @@ class InventoryLoader {
 
     const isLocal = mainImage && !mainImage.startsWith('http') && !mainImage.startsWith('blob:');
     const imgHtml = mainImage
-      ? `<img src="${this.escapeAttr(this.resolveImageUrl(mainImage))}" alt="${this.escapeAttr(yearMake + ' ' + model)}" width="280" height="180" loading="lazy" decoding="async"${isLocal ? ` data-local-image="${this.escapeAttr(mainImage)}"` : ''}>`
+      ? `<img src="${this.escapeAttr(this.photoSrc(mainImage, 600))}"${mainImage.startsWith('blob:') ? ` onerror="this.onerror=null;this.src='/${this.escapeAttr(this.resolveImageUrl(mainImage))}'"` : ''} alt="${this.escapeAttr(yearMake + ' ' + model)}" width="280" height="180" loading="lazy" decoding="async"${isLocal ? ` data-local-image="${this.escapeAttr(mainImage)}"` : ''}>`
       : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#666;background:#e9e9e9;">
            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
              <rect x="3" y="7" width="18" height="10" rx="2"></rect>

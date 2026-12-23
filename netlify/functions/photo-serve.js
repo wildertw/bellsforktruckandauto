@@ -62,6 +62,9 @@ exports.handler = async (event) => {
       headers: {
         'Content-Type': contentType,
         'Cache-Control': 'public, max-age=31536000, immutable',
+        // Let Netlify's CDN keep a copy too, so repeat views don't run this function and
+        // re-read Blobs every time. A day, then refreshed in the background.
+        'Netlify-CDN-Cache-Control': 'public, durable, max-age=86400, stale-while-revalidate=604800',
       },
       body: base64Body,
       isBase64Encoded: true,
