@@ -30,10 +30,15 @@
       .replace(/'/g, '&#39;');
   }
 
+  // A bare "YYYY-MM-DD" (admin date picker) is a calendar day, not UTC midnight; formatting it
+  // in local time shows the day before. Timestamps use Eastern time, matching prerender-blog.js.
   function formatDate(iso) {
-    if (!iso) return '';
-    const d = new Date(iso);
-    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const s = String(iso || '').trim();
+    if (!s) return '';
+    const d = new Date(s);
+    if (Number.isNaN(d.getTime())) return '';
+    const timeZone = /^\d{4}-\d{2}-\d{2}$/.test(s) ? 'UTC' : 'America/New_York';
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone });
   }
 
   function setMeta(id, value) {

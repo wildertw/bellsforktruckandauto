@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   escapeHtml, escapeAttr, titleCase, formatMoney, loadAvailableVehicles,
-  buildVDPPath, DOC_FEE, priceWithDocFee,
+  buildVDPPath, DOC_FEE, priceWithDocFee, cdnImgAttrs,
 } = require('./build-utils');
 
 // ── Helpers ──
@@ -80,6 +80,25 @@ function replaceContainerContent(html, elementId, newContent) {
 }
 
 // ── Build popular sections HTML ──
+
+// ── Popular Makes / Popular Models: hide links with nothing in stock ──
+// index.html keeps every logo and pill (so they come back when stock does); at build time a
+// link whose make or landing page has no vehicles gets the `hidden` attribute.
+
+function togglePopularLinks(html, vehicles) {
+  const { CATEGORIES, isLive } = require('./generate-category-pages');
+  const makeCount = countBy(vehicles, v => String(v.make || '').toLowerCase().trim());
+  const live = new Set(CATEGORIES.filter(c => isLive(c, vehicles)).map(c => c.slug));
+  const setHidden = (tag, hide) => {
+    const clean = tag.replace(/ hidden(?=[\s>])/g, '');
+    return hide ? clean.replace(/>$/, ' hidden>') : clean;
+  };
+  html = html.replace(/<a [^>]*data-makes="([^"]+)"[^>]*>/g, (tag, makes) =>
+    setHidden(tag, !makes.split(',').some(m => (makeCount.get(m.trim()) || 0) > 0)));
+  html = html.replace(/<a [^>]*data-category="([^"]+)"[^>]*>/g, (tag, slug) =>
+    setHidden(tag, !live.has(slug)));
+  return html;
+}
 
 function buildPopularHTML(vehicles) {
   // Use _inferredType from loadAvailableVehicles
@@ -169,7 +188,7 @@ function buildFeaturedHTML(vehicles) {
     const badgeStyle = isNew ? ' style="background:#ffc107;color:#111;"' : '';
 
     const imgHtml = imgSrc
-      ? `<img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(yearMake + ' ' + model)}" width="280" height="180" loading="lazy">`
+      ? `<img ${cdnImgAttrs(imgSrc, 600)} alt="${escapeAttr(yearMake + ' ' + model)}" width="280" height="180" loading="lazy">`
       : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#666;background:#e9e9e9;">
            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
              <rect x="3" y="7" width="18" height="10" rx="2"></rect>
@@ -246,6 +265,9 @@ function main() {
   // Inject reviews fallback HTML (client-side JS will overwrite with live data)
   const reviewsHTML = buildReviewsHTML();
   html = replaceContainerContent(html, 'homeReviews', reviewsHTML);
+
+  // Hide Popular Makes / Models links that would lead to nothing in stock
+  html = togglePopularLinks(html, vehicles);
 
   fs.writeFileSync(indexPath, html, 'utf-8');
   console.log('Homepage pre-rendered:');

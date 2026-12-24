@@ -4453,7 +4453,7 @@
     }
     container.innerHTML = list.map((post) => '<div class="blog-item">' +
       '<div><strong>' + post.title + '</strong>' +
-      '<div class="muted">' + (post.category || 'General') + ' \u2022 ' + post.status + ' \u2022 ' + (post.publishedAt ? new Date(post.publishedAt).toLocaleDateString() : 'TBD') + '</div></div>' +
+      '<div class="muted">' + (post.category || 'General') + ' \u2022 ' + post.status + ' \u2022 ' + (post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { timeZone: /^\d{4}-\d{2}-\d{2}$/.test(post.publishedAt) ? 'UTC' : 'America/New_York' }) : 'TBD') + '</div></div>' +
       '<button class="ghost-btn" data-slug="' + post.slug + '" data-action="edit-blog">Edit</button></div>'
     ).join('');
 

@@ -11,7 +11,7 @@ const {
   SITE_URL, DEALER_NAME, DEALER_PHONE, DEALER_PHONE_TEL, DEALER_SMS_TEL,
   DEALER_ADDRESS, DEALER_STREET, DEALER_CITY, DEALER_STATE, DEALER_ZIP,
   DEALER_LAT, DEALER_LNG,
-  escapeHtml, escapeAttr,
+  escapeHtml, escapeAttr, identityBarHTML,
   tecobiWidgetTag,
 } = require('./build-utils');
 
@@ -21,7 +21,11 @@ const ASSET_PREFIX = '/';
 
 const FORM_PAGES = [
   {
+    // The financing application people reach is /financing (financing.html): /financing/
+    // resolves there too, so this generated copy isn't reachable. It is still built because it
+    // carries the Tecobi credit-app embed, which is left as is. Cross-links point at /financing.
     slug: 'financing',
+    href: '/financing',
     paneId: 'pane-financing',
     title: 'Apply for Auto Financing',
     metaTitle: 'Apply for Auto Financing | Bells Fork Truck & Auto | Greenville, NC',
@@ -102,7 +106,7 @@ function extractPaneContent(html, paneId) {
 function buildCrossLinks(currentSlug) {
   return FORM_PAGES
     .filter(p => p.slug !== currentSlug)
-    .map(p => `<a href="/${p.slug}/" class="cross-link-btn">${p.title}</a>`)
+    .map(p => `<a href="${p.href || `/${p.slug}/`}" class="cross-link-btn">${p.title}</a>`)
     .join('');
 }
 
@@ -137,32 +141,7 @@ function generateFormPage(page, formContent) {
 </head>
 <body>
 
-  <!-- IDENTITY BAR -->
-  <div class="site-identity-bar" style="background:#f8f8f8;border-bottom:1px solid #eee;">
-    <div class="container">
-      <div class="d-flex align-items-center justify-content-between flex-wrap py-2">
-        <a href="${ASSET_PREFIX}index.html" style="min-width:160px;">
-          <span class="fw-bold" style="font-size:1.15rem;color:#111;">${DEALER_NAME}</span>
-        </a>
-        <a href="${ASSET_PREFIX}index.html" class="d-none d-md-block"
-           style="position:absolute;left:50%;transform:translateX(-50%);">
-          <img src="${ASSET_PREFIX}assets/logo.png" height="68" alt="${DEALER_NAME} Logo">
-        </a>
-        <div class="text-end ms-auto" style="min-width:160px;">
-          <a href="tel:${DEALER_PHONE_TEL}" class="text-decoration-none fw-bold d-flex align-items-center justify-content-end gap-2" style="font-size:1.2rem;color:#111;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/></svg>
-            ${DEALER_PHONE}
-          </a>
-          <a href="https://maps.google.com/?q=3840+Charles+Blvd+Greenville+NC" target="_blank"
-             class="text-decoration-none text-muted d-flex align-items-start justify-content-end gap-1 mt-1" style="font-size:.82rem;line-height:1.5;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="flex-shrink-0 mt-1" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-            <span>${DEALER_STREET}<br>${DEALER_CITY}, ${DEALER_STATE} ${DEALER_ZIP}</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
+${identityBarHTML(ASSET_PREFIX)}
   <!-- NAV BAR -->
   <header class="sticky-top" role="banner" style="z-index:1030;">
     <nav class="navbar navbar-expand-lg navbar-dark py-0" style="background:#111111;">
@@ -175,7 +154,7 @@ function generateFormPage(page, formContent) {
           <ul class="navbar-nav align-items-lg-center">
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="/inventory">Inventory</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}about.html">About</a></li>
-            <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink active" href="${ASSET_PREFIX}financing.html">Financing</a></li>
+            <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink active" href="${ASSET_PREFIX}financing">Financing</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="/pre-qualify-no-ssn-required/">Pre-Qualify No SSN</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}contact.html#visit">Contact</a></li>
             <li class="nav-item"><a class="nav-link px-4 py-3 fw-semibold text-uppercase bfat-navlink" href="${ASSET_PREFIX}reviews.html">Reviews</a></li>
@@ -193,7 +172,7 @@ function generateFormPage(page, formContent) {
       <div class="container">
         <a href="${ASSET_PREFIX}index.html">Home</a>
         <span class="separator">&rsaquo;</span>
-        <a href="${ASSET_PREFIX}financing.html">Financing</a>
+        <a href="${ASSET_PREFIX}financing">Financing</a>
         <span class="separator">&rsaquo;</span>
         <span>${escapeHtml(page.title)}</span>
       </div>
@@ -284,7 +263,7 @@ function generateFormPage(page, formContent) {
           <h5 class="fw-bold text-white mb-3 pb-2" style="border-bottom:1px solid #444;">Quick Links</h5>
           <ul class="list-unstyled mb-0" style="font-size:.95rem;">
             <li class="mb-2"><a href="/inventory" class="text-white-50 text-decoration-none footer-link">Inventory</a></li>
-            <li class="mb-2"><a href="/financing/" class="text-white-50 text-decoration-none footer-link">Financing</a></li>
+            <li class="mb-2"><a href="/financing" class="text-white-50 text-decoration-none footer-link">Financing</a></li>
             <li class="mb-2"><a href="/pre-qualify-no-ssn-required/" class="text-white-50 text-decoration-none footer-link">Pre-Qualify No SSN</a></li>
             <li class="mb-2"><a href="/schedule-test-drive/" class="text-white-50 text-decoration-none footer-link">Test Drive</a></li>
             <li class="mb-2"><a href="/trade-in-value/" class="text-white-50 text-decoration-none footer-link">Trade-In</a></li>

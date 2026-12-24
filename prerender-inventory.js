@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const {
   escapeHtml, escapeAttr, titleCase, loadAvailableVehicles,
-  buildVDPPath, resolveImg, formatMoney, DOC_FEE, priceWithDocFee,
+  buildVDPPath, resolveImg, cdnImgAttrs, formatMoney, DOC_FEE, priceWithDocFee,
 } = require('./build-utils');
 
 // ── Build a single vehicle card (mirrors client-side buildRow) ──
@@ -36,7 +36,7 @@ function buildRow(v) {
   const mainImage = pubImages.length > 0 ? String(pubImages[0]).trim() : '';
   const resolvedSrc = resolveImg(mainImage);
   const imgHtml = mainImage
-    ? `<img src="${escapeAttr(resolvedSrc)}" alt="${escapeAttr(title)}" width="260" height="200" loading="lazy" decoding="async"${mainImage.startsWith('http') ? '' : ` data-local-image="${escapeAttr(mainImage)}"`}>`
+    ? `<img ${cdnImgAttrs(resolvedSrc, 560)} alt="${escapeAttr(title)}" width="260" height="200" loading="lazy" decoding="async"${mainImage.startsWith('http') ? '' : ` data-local-image="${escapeAttr(mainImage)}"`}>`
     : `<div class="inv-img-placeholder"><svg width="48" height="48" fill="#bbb" viewBox="0 0 16 16"><rect x="1" y="3" width="15" height="13" rx="1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="5.5" cy="14.5" r="1.5" fill="currentColor"/><circle cx="12.5" cy="14.5" r="1.5" fill="currentColor"/></svg><span style="font-size:.75rem;">Photo Coming Soon</span></div>`;
 
   const fullTitle = title + (trim ? ' ' + trim : '');
@@ -68,7 +68,7 @@ function buildRow(v) {
 <div class="inv-price-retail">Our Price</div>
 <div class="inv-price-main${v.price ? '' : ' call-price'}">${price}${docFeeHtml}</div>
 <a href="${vdpUrl}" class="inv-btn inv-btn-details">View Details</a>
-<a href="financing.html?vehicle=${vehicleParam}&stock=${stockParam}&price=${priceParam}#applications" class="inv-btn inv-btn-financing">Apply for Financing</a>
+<a href="/financing?vehicle=${vehicleParam}&stock=${stockParam}&price=${priceParam}#applications" class="inv-btn inv-btn-financing">Apply for Financing</a>
 <a href="contact.html?vehicle=${vehicleParam}&stock=${stockParam}#appointment" class="inv-btn inv-btn-inquiry">Inquiry</a>
 ${v.vin ? `<a href="https://secure.carfax.com/creditCard.cfx?partner=GXB_1&vin=${encodeURIComponent(v.vin)}" class="inv-btn inv-btn-carfax" target="_blank" rel="noopener noreferrer" aria-label="View CARFAX report for ${escapeAttr(title)}">CARFAX Report</a>` : ''}
 </div>

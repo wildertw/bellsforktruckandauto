@@ -5,7 +5,14 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const require = createRequire(import.meta.url);
-const { renderPostPage, postMeta, BLOG_ORIGIN, GENERATED_MARKER } = require('../prerender-blog');
+const {
+  renderPostPage,
+  postMeta,
+  displayDate,
+  isoDate,
+  BLOG_ORIGIN,
+  GENERATED_MARKER,
+} = require('../prerender-blog');
 const { selectPublished } = require('../blog-source');
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -157,5 +164,31 @@ describe('BlogPosting JSON-LD', () => {
     const html = renderPostPage(template, evil);
     expect(html).not.toContain('</script><script>alert(1)');
     expect(extractSchema(html).description).toBe('x</script><script>alert(1)</script>');
+  });
+});
+
+describe('post dates', () => {
+  // The admin date picker saves publishedAt as "YYYY-MM-DD". Parsed as UTC midnight and shown
+  // in Eastern time, that used to print the day before (Dec 17 post bylined Dec 16).
+  it('shows a bare calendar day as that day', () => {
+    expect(displayDate('2026-12-17')).toBe('December 17, 2026');
+    expect(displayDate('2026-04-28')).toBe('April 28, 2026');
+    expect(isoDate('2026-12-17')).toBe('2026-12-17');
+  });
+
+  it('shows full timestamps in Eastern time', () => {
+    expect(displayDate('2026-03-05T03:30:00.000Z')).toBe('March 4, 2026');
+    expect(isoDate('2026-03-05T03:30:00.000Z')).toBe('2026-03-05T03:30:00.000Z');
+  });
+
+  it('puts the right day in the prerendered byline', () => {
+    const html = renderPostPage(template, { ...towing, publishedAt: '2026-12-17' });
+    expect(html).toContain('<time datetime="2026-12-17">December 17, 2026</time>');
+  });
+
+  it('returns empty strings for missing or bad dates', () => {
+    expect(displayDate('')).toBe('');
+    expect(displayDate('not a date')).toBe('');
+    expect(isoDate(null)).toBe('');
   });
 });

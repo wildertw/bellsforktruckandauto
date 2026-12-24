@@ -33,6 +33,11 @@ function absoluteUrl(url) {
   }
 }
 
+// The admin date picker saves publishedAt as a bare calendar day ("2026-12-17"). JS parses that
+// as UTC midnight, which is the evening before in Eastern time, so it must be formatted as the
+// day it names. Full timestamps are formatted in the dealership's time zone.
+const DATE_ONLY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
 const dateFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
@@ -40,14 +45,25 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
 });
 
+const calendarDayFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
 function isoDate(value) {
-  const d = new Date(value || '');
-  return Number.isNaN(d.getTime()) ? '' : d.toISOString();
+  const s = String(value || '').trim();
+  const d = new Date(s);
+  if (Number.isNaN(d.getTime())) return '';
+  return DATE_ONLY_RE.test(s) ? s : d.toISOString();
 }
 
 function displayDate(value) {
-  const d = new Date(value || '');
-  return Number.isNaN(d.getTime()) ? '' : dateFormatter.format(d);
+  const s = String(value || '').trim();
+  const d = new Date(s);
+  if (Number.isNaN(d.getTime())) return '';
+  return (DATE_ONLY_RE.test(s) ? calendarDayFormatter : dateFormatter).format(d);
 }
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
@@ -353,6 +369,8 @@ module.exports = {
   postUrl,
   absoluteUrl,
   htmlToText,
+  displayDate,
+  isoDate,
   BLOG_ORIGIN,
   GENERATED_MARKER,
 };

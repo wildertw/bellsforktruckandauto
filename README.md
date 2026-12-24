@@ -16,7 +16,7 @@ See:
 - The site is purely HTML/CSS/JS. Edit files under the root.
 - Add new vehicles by editing `inventory.json` or using the admin UI.
 - Unified admin dashboard available at `admin-dashboard.html`. It includes:
-  - Login using `trey/admin1` or `frank/Tina1234`.
+  - Sign in with an admin account (usernames and password hashes live in the `BLOG_ADMIN_USERS` Netlify environment variable, never in this repo).
   - Add inventory form with validation.
   - Editable inventory table with pagination.
   - Bulk CSV import/export + mass updates.
