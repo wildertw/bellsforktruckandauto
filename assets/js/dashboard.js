@@ -4692,10 +4692,10 @@
   // ─── Settings ───────────────────────────────────────────────────────────────
   async function loadSettings() {
     // Load display state from server (authoritative)
-    var googleKey = localStorage.getItem('bf_google_key') || '';
     var placeId = localStorage.getItem('bf_place_id') || '';
+    localStorage.removeItem('bf_google_key');
     if ($('settingsOpenaiKey')) $('settingsOpenaiKey').value = '';
-    if ($('settingsGoogleKey')) $('settingsGoogleKey').value = googleKey ? '********' : '';
+    if ($('settingsGoogleKey')) $('settingsGoogleKey').value = '';
     if ($('settingsPlaceId')) $('settingsPlaceId').value = placeId;
 
     try {
@@ -4756,24 +4756,33 @@
     const googleKey = $('settingsGoogleKey').value.trim();
     const placeId = $('settingsPlaceId').value.trim();
     if (!googleKey && !placeId) return;
-    if (googleKey && !googleKey.startsWith('*')) localStorage.setItem('bf_google_key', googleKey);
-    if (placeId) localStorage.setItem('bf_place_id', placeId);
-    // Save to server
+    const status = $('settingsGoogleStatus');
+    // The key is kept on the server only, never in this browser.
+    localStorage.removeItem('bf_google_key');
     try {
       var session = JSON.parse(sessionStorage.getItem('bf_admin_session') || '{}');
-      if (session.username && session.passwordHash) {
-        await fetch(SETTINGS_API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            auth: { user: session.username, passwordHash: session.passwordHash },
-            settings: { googleKey: googleKey.startsWith('*') ? undefined : googleKey, placeId: placeId || undefined },
-          }),
-        });
+      if (!session.username || !session.passwordHash) {
+        showFeedback(status, 'Not signed in. Please log in again and save once more.', true);
+        return;
       }
-    } catch { /* server save failed, localStorage still has it */ }
+      var res = await fetch(SETTINGS_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          auth: { user: session.username, passwordHash: session.passwordHash },
+          settings: { googleKey: googleKey.startsWith('*') ? undefined : googleKey, placeId: placeId || undefined },
+        }),
+      });
+      var data = {};
+      try { data = await res.json(); } catch { /* non-JSON body */ }
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    } catch (e) {
+      showFeedback(status, 'Google Reviews settings were NOT saved: ' + e.message, true);
+      return;
+    }
+    if (placeId) localStorage.setItem('bf_place_id', placeId);
     if (googleKey && !googleKey.startsWith('*')) $('settingsGoogleKey').value = '********';
-    showFeedback($('settingsGoogleStatus'), 'Google Reviews settings saved. Set GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID as Netlify environment variables for the reviews to load.');
+    showFeedback(status, 'Google Reviews settings saved. The site tries this key whenever the Netlify key is refused, so new reviews show on the next page visit if Google accepts it.');
   }
 
   // ─── Lead Types ────────────────────────────────────────────────────────────

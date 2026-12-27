@@ -132,7 +132,38 @@ describe('fetch-reviews handler', () => {
     expect(res.headers['Content-Type']).toBe('application/json');
     expect(res.body).not.toContain('test-key');
     expect(res.body).not.toContain('expired');
-    expect(JSON.parse(res.body).googleStatus).toEqual(['env:legacy:REQUEST_DENIED', 'env:new:INVALID_ARGUMENT']);
+    expect(JSON.parse(res.body).googleStatus).toEqual(['env:legacy:REQUEST_DENIED/KEY_EXPIRED', 'env:new:INVALID_ARGUMENT']);
+  });
+
+  it('adds Google\'s reason code to the status, without Google\'s error text', async () => {
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(200, {
+        status: 'REQUEST_DENIED',
+        error_message: 'You must enable Billing on the Google Cloud Project at https://console.cloud.google.com/project/_/billing/enable',
+      }))
+      .mockResolvedValueOnce(jsonResponse(403, { error: {
+        status: 'PERMISSION_DENIED', message: 'Billing must be enabled for project 123456.',
+        details: [{ '@type': 'type.googleapis.com/google.rpc.ErrorInfo', reason: 'BILLING_DISABLED', metadata: { consumer: 'projects/123456' } }],
+      } }));
+    const handler = loadHandler({});
+    const res = await handler(makeEvent());
+    expect(JSON.parse(res.body).googleStatus).toEqual([
+      'env:legacy:REQUEST_DENIED/BILLING_DISABLED',
+      'env:new:PERMISSION_DENIED/BILLING_DISABLED',
+    ]);
+    expect(res.body).not.toContain('123456');
+    expect(res.body).not.toContain('console.cloud.google.com');
+  });
+
+  it('maps legacy error messages to fixed reason codes', () => {
+    const { legacyReason, newApiReason } = require(FN_PATH)._internal;
+    expect(legacyReason('API keys with referer restrictions cannot be used with this API.')).toBe('REFERER_RESTRICTED');
+    expect(legacyReason('This API project is not authorized to use this API.')).toBe('API_NOT_ENABLED');
+    expect(legacyReason("You're calling a legacy API, which is not enabled for your project.")).toBe('LEGACY_API_NOT_ENABLED');
+    expect(legacyReason('The provided API key is invalid.')).toBe('KEY_INVALID');
+    expect(legacyReason('Something new')).toBe('');
+    expect(newApiReason({ details: [{ reason: 'API_KEY_HTTP_REFERRER_BLOCKED' }] })).toBe('API_KEY_HTTP_REFERRER_BLOCKED');
+    expect(newApiReason({ details: [{ reason: 'see https://example.com' }] })).toBe('');
   });
 
   it('serves a fresh cache without calling Google', async () => {

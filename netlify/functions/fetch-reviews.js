@@ -17,7 +17,8 @@
  * When Google refuses every attempt, the last good result is served from the
  * cache (however old) so the site keeps showing reviews, and the Google status
  * codes are returned (never the key or Google's error text) so the cause can be
- * seen without reading function logs.
+ * seen without reading function logs. Where Google says why, a short reason
+ * code is added after the status, e.g. "env:new:PERMISSION_DENIED/BILLING_DISABLED".
  *
  * Optional env var:
  *   REVIEW_CACHE_HOURS — Cache duration in hours (default: 24)
@@ -81,6 +82,39 @@ async function fetchWithTimeout(url, options) {
   }
 }
 
+// Google's error text can hold URLs and project numbers, so only short,
+// fixed reason codes are ever returned to the browser.
+const LEGACY_REASONS = [
+  [/referer restriction/i, 'REFERER_RESTRICTED'],
+  [/not authorized to use this API key/i, 'KEY_APP_RESTRICTED'],
+  [/enable billing/i, 'BILLING_DISABLED'],
+  [/legacy API/i, 'LEGACY_API_NOT_ENABLED'],
+  [/not authorized to use this API/i, 'API_NOT_ENABLED'],
+  [/expired/i, 'KEY_EXPIRED'],
+  [/key is invalid|invalid key|not valid/i, 'KEY_INVALID'],
+];
+
+function legacyReason(message) {
+  if (!message) return '';
+  for (const [pattern, code] of LEGACY_REASONS) {
+    if (pattern.test(message)) return code;
+  }
+  return '';
+}
+
+/** Reason code from a Google API error (ErrorInfo.reason), e.g. SERVICE_DISABLED. */
+function newApiReason(err) {
+  const details = Array.isArray(err && err.details) ? err.details : [];
+  for (const d of details) {
+    if (d && typeof d.reason === 'string' && /^[A-Z][A-Z0-9_]{0,63}$/.test(d.reason)) return d.reason;
+  }
+  return '';
+}
+
+function withReason(status, reason) {
+  return reason ? status + '/' + reason : status;
+}
+
 /** Legacy Place Details API. Returns { ok, status, place? }. */
 async function fetchLegacy(apiKey, placeId) {
   // The legacy API only takes the key as a query parameter. It stays server-side.
@@ -96,7 +130,7 @@ async function fetchLegacy(apiKey, placeId) {
   const data = await res.json();
   if (data.status !== 'OK') {
     console.error('[fetch-reviews] legacy Places API:', data.status, data.error_message || '');
-    return { ok: false, status: data.status || 'UNKNOWN' };
+    return { ok: false, status: withReason(data.status || 'UNKNOWN', legacyReason(data.error_message)) };
   }
 
   const r = data.result || {};
@@ -136,7 +170,7 @@ async function fetchNew(apiKey, placeId) {
   if (!res.ok) {
     const err = data.error || {};
     console.error('[fetch-reviews] Places API (New):', res.status, err.status || '', err.message || '');
-    return { ok: false, status: err.status || ('HTTP_' + res.status) };
+    return { ok: false, status: withReason(err.status || ('HTTP_' + res.status), newApiReason(err)) };
   }
 
   return {
@@ -309,4 +343,4 @@ exports.handler = async (event) => {
 };
 
 // Exposed for tests.
-exports._internal = { maskName };
+exports._internal = { maskName, legacyReason, newApiReason };
