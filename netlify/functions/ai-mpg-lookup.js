@@ -169,8 +169,11 @@ Search for the most accurate EPA MPG data for this exact configuration. Return s
         'Authorization': 'Bearer ' + openaiKey,
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        tools: [{ type: 'web_search_preview' }],
+        // gpt-4o-mini shuts down Jan 14, 2027; gpt-6-luna is OpenAI's listed replacement.
+        // Low reasoning effort keeps the web search lookup quick.
+        model: 'gpt-6-luna',
+        reasoning: { effort: 'low' },
+        tools: [{ type: 'web_search' }],
         instructions: systemPrompt,
         input: userPrompt,
       }),

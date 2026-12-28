@@ -3,7 +3,7 @@
  * POST /.netlify/functions/vehicle-vision
  *
  * Body: { auth: { user, passwordHash }, imageUrls: string[] }
- * Sends vehicle photos to GPT-4o Vision and returns structured vehicle data
+ * Sends vehicle photos to OpenAI (gpt-6-luna) and returns structured vehicle data
  * (colors, body style, features, etc.).
  *
  * OpenAI key resolution (priority order):
@@ -139,15 +139,19 @@ exports.handler = async (event) => {
     };
   }
 
-  // Build GPT-4o Vision request
+  // Build the vision request
   const imageContent = validUrls.map(url => ({
     type: 'image_url',
     image_url: { url: url, detail: 'low' },
   }));
 
   const openaiBody = {
-    model: 'gpt-4o',
-    max_tokens: 800,
+    // gpt-4o shuts down Jan 14, 2027; gpt-6-luna is OpenAI's listed replacement and reads images.
+    // It is a reasoning model: 'none' keeps the old no-reasoning speed, and it takes
+    // max_completion_tokens instead of max_tokens.
+    model: 'gpt-6-luna',
+    reasoning_effort: 'none',
+    max_completion_tokens: 1000,
     messages: [{
       role: 'user',
       content: [

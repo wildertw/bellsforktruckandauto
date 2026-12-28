@@ -1279,8 +1279,10 @@ ${detailLines}`;
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        max_tokens: 700,
+        // gpt-4o-mini shuts down Jan 14, 2027; gpt-6-luna is OpenAI's listed replacement.
+        model: 'gpt-6-luna',
+        reasoning_effort: 'none',
+        max_completion_tokens: 700,
         messages: [{ role: 'user', content }],
       }),
     });

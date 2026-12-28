@@ -3,7 +3,7 @@
  * POST /.netlify/functions/oem-label-detect
  *
  * Body: { auth: { user, passwordHash }, imageUrl: string }
- * Sends a single image to GPT-4o Vision to:
+ * Sends a single image to OpenAI (gpt-6-luna) to:
  *   1. Classify whether it's an OEM label / door jamb sticker / paint code label
  *   2. If yes, extract paint code, color name, and raw label text
  *
@@ -146,10 +146,13 @@ exports.handler = async (event) => {
     };
   }
 
-  // Call GPT-4o Vision
+  // gpt-4o shuts down Jan 14, 2027; gpt-6-luna is OpenAI's listed replacement and reads images.
+  // It is a reasoning model: 'none' keeps the old no-reasoning speed, and it takes
+  // max_completion_tokens instead of max_tokens.
   const openaiBody = {
-    model: 'gpt-4o',
-    max_tokens: 600,
+    model: 'gpt-6-luna',
+    reasoning_effort: 'none',
+    max_completion_tokens: 800,
     messages: [{
       role: 'user',
       content: [
