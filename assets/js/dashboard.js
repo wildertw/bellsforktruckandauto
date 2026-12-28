@@ -331,7 +331,7 @@
   }
 
   // ─── OEM Label Detection ──────────────────────────────────────────────────
-  // After upload, scan each photo via GPT-4o Vision to detect OEM labels
+  // After upload, scan each photo with OpenAI vision to detect OEM labels
   // and extract paint codes / color names.
   async function detectOemLabels(imageKeys) {
     var session = JSON.parse(sessionStorage.getItem('bf_admin_session') || '{}');

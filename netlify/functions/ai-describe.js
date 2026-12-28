@@ -124,8 +124,12 @@ exports.handler = async (event) => {
         'Authorization': 'Bearer ' + openaiKey,
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        max_tokens: 150,
+        // gpt-4o-mini shuts down Jan 14, 2027; gpt-6-luna is OpenAI's listed replacement.
+        // It is a reasoning model: 'none' keeps the old no-reasoning speed, and it takes
+        // max_completion_tokens instead of max_tokens.
+        model: 'gpt-6-luna',
+        reasoning_effort: 'none',
+        max_completion_tokens: 200,
         messages: [{ role: 'user', content: prompt }],
       }),
     });
