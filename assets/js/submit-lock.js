@@ -6,7 +6,9 @@
 (function () {
   'use strict';
   document.addEventListener('DOMContentLoaded', function () {
-    var forms = document.querySelectorAll('form[data-netlify="true"]');
+    // Select by class: Netlify strips data-netlify from the HTML it serves, so matching
+    // on that attribute works locally but finds no forms on the live site.
+    var forms = document.querySelectorAll('form.needs-validation');
     forms.forEach(function (form) {
       var submitted = false;
       form.addEventListener('submit', function (e) {
@@ -18,7 +20,8 @@
           // Reveal any hidden section (e.g. collapsed co-applicant) that
           // contains the first invalid field, then scroll/focus it so the
           // user can see why submission was blocked.
-          var firstInvalid = form.querySelector(':invalid');
+          // Name the field types: a <fieldset> also matches :invalid but can't take focus.
+          var firstInvalid = form.querySelector('input:invalid, select:invalid, textarea:invalid');
           if (firstInvalid) {
             var hiddenParent = firstInvalid.closest('.co-section-hidden');
             if (hiddenParent) hiddenParent.classList.remove('co-section-hidden');
