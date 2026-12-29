@@ -13,6 +13,7 @@ const {
   escapeHtml, escapeAttr, titleCase, identityBarHTML,
   buildVDPPath, resolveImg, cdnImgAttrs, loadAvailableVehicles, isDieselVehicle, inferVehicleType,
   tecobiWidgetTag, TECOBI_QUICK_QUALIFY,
+  formatMoney, DOC_FEE, priceWithDocFee,
 } = require('./build-utils');
 
 const ASSET_PREFIX = '/';
@@ -229,6 +230,7 @@ function buildCard(v) {
   const trim = v.trim || '';
   const vehicleLabel = `${title}${trim ? ' ' + trim : ''}`.trim();
   const price = v.price ? `$${Number(v.price).toLocaleString('en-US')}` : 'Call for Price';
+  const totalWithFees = priceWithDocFee(v.price);
   const vdpUrl = buildVDPPath(v);
   const mainImage = v.images && v.images.length > 0 ? String(v.images[0]).trim() : '';
   const resolvedSrc = resolveImg(mainImage, ASSET_PREFIX);
@@ -279,6 +281,7 @@ function buildCard(v) {
         <h3 class="h6 fw-bold mb-0"><a href="${vdpUrl}" class="text-dark text-decoration-none">${escapeHtml(vehicleLabel)}</a></h3>
         <span class="badge bg-danger ms-2 flex-shrink-0">${price}</span>
       </div>
+      ${totalWithFees ? `<p class="card-price-fees">Doc Fees ${formatMoney(DOC_FEE)} &middot; <strong>Total ${formatMoney(totalWithFees)}</strong></p>` : ''}
       <p class="text-muted small mb-2">${escapeHtml(v.description || '')}</p>
       ${v.mileage ? `<p class="text-muted small mb-2"><strong>${Number(v.mileage).toLocaleString()} miles</strong></p>` : ''}
       ${mpgDisplay}

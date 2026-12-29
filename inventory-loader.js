@@ -88,6 +88,7 @@ class InventoryLoader {
   titleCase(s) {
     var UPPER_WORDS = new Set([
       'BMW', 'GMC', 'RAM', 'AMG', 'GT', 'SRT', 'TRD',
+      'GLA', 'GLB', 'GLC', 'GLE', 'GLK', 'GLS', 'CLA', 'CLS', 'SLK',
       'XLE', 'XSE', 'SE', 'LE', 'LT', 'LTZ', 'AWD', 'FWD', 'RWD', 'SUV',
     ]);
     var str = String(s == null ? '' : s).trim().replace(/\s+/g, ' ');

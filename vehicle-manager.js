@@ -61,6 +61,7 @@ function downloadInventoryJSON(inv) {
 // Automotive-aware title case normalization
 var VM_UPPER_WORDS = new Set([
   'BMW', 'GMC', 'RAM', 'AMG', 'GT', 'SRT', 'TRD',
+  'GLA', 'GLB', 'GLC', 'GLE', 'GLK', 'GLS', 'CLA', 'CLS', 'SLK',
   'XLE', 'XSE', 'SE', 'LE', 'LT', 'LTZ', 'AWD', 'FWD', 'RWD', 'SUV',
 ]);
 function toTitleCase(str) {

@@ -199,13 +199,35 @@
       .app-field input,
       .app-field select {
         font-size: 1rem;
-        padding: 8px 4px;
+        padding: 8px 10px;
         min-height: 44px;
       }
+      /* Stacked fields need their own box; on desktop the grid lines do that job */
+      .app-field input,
+      .app-field select,
+      .sig-field input {
+        border: 1px solid #868e96 !important;
+        border-radius: 6px;
+        background-color: #fff;
+      }
+      .app-field input:focus,
+      .app-field select:focus,
+      .sig-field input:focus {
+        border-color: #dc3545 !important;
+        outline: 2px solid rgba(220,53,69,.35);
+        outline-offset: 0;
+      }
+      .app-row { border-bottom: none; }
+      .app-field { padding: 6px; }
+      .sig-field {
+        flex: 1 1 100% !important;
+        border-bottom: none;
+      }
+      .sig-field input { min-height: 44px; padding: 8px 10px; }
       .app-field label {
         font-size: 0.75rem;
       }
-      .app-field input::placeholder { font-size: .9rem; }
+      .app-field input::placeholder { font-size: .9rem; color: #6c757d; }
       .sig-field label { font-size: 0.75rem; }
       .co-applicant-toggle {
         min-height: 44px;

@@ -613,6 +613,8 @@ ${buildSchema(v)}
       letter-spacing: .05em;
     }
 
+    .vdp-call-btn { align-self: center; padding: .75rem 1rem; font-weight: 700; }
+
     /* Specs table */
     .vdp-specs { background: #fff; border-radius: 6px; overflow: hidden; }
     .vdp-specs-title {
@@ -754,7 +756,8 @@ ${buildSchema(v)}
     .vdp-similar-body { padding: .75rem; }
     .vdp-similar-title { font-size: .9rem; font-weight: 700; margin: 0 0 .25rem; }
     .vdp-similar-price { color: #28a745; font-weight: 800; font-size: .95rem; }
-    .vdp-similar-miles { font-size: .78rem; color: #888; }
+    .vdp-similar-fees { font-size: .75rem; color: #666; line-height: 1.4; margin-bottom: .25rem; }
+    .vdp-similar-miles { font-size: .78rem; color: #666; }
 
     /* Responsive */
     @media (max-width: 991px) {
@@ -882,6 +885,7 @@ ${totalWithFees ? `            <div class="vdp-price-fees">Doc Fees ${formatMone
             <div class="vdp-price-total">Total ${formatMoney(totalWithFees)}</div>` : ''}
 ${v.monthlyPayment ? `            <div class="text-muted" style="font-size:.85rem;">$${v.monthlyPayment}/month</div>` : ''}
           </div>
+          <a href="tel:${DEALER_PHONE_TEL}" class="btn btn-danger vdp-call-btn d-lg-none">Call ${DEALER_PHONE}</a>
         </div>
       </div>
     </section>
@@ -1113,6 +1117,7 @@ ${similar.map(sv => {
     ? resolveImg(sv.images[0], ASSET_PREFIX)
     : '';
   const svPrice = sv.price ? formatMoney(sv.price) : 'Call';
+  const svTotal = priceWithDocFee(sv.price);
   const svMiles = sv.mileage ? `${Number(sv.mileage).toLocaleString()} mi` : '';
   return `          <div class="col-6 col-md-4 col-lg-2">
             <a href="${svHref}" class="vdp-similar-card">
@@ -1120,6 +1125,7 @@ ${svImg ? `              <img ${cdnImgAttrs(svImg, 400)} alt="${escapeAttr(svTit
               <div class="vdp-similar-body">
                 <div class="vdp-similar-title">${escapeHtml(svTitle)}</div>
                 <div class="vdp-similar-price">${escapeHtml(svPrice)}</div>
+${svTotal ? `                <div class="vdp-similar-fees">Doc Fees ${formatMoney(DOC_FEE)}<br><strong>Total ${formatMoney(svTotal)}</strong></div>` : ''}
 ${svMiles ? `                <div class="vdp-similar-miles">${escapeHtml(svMiles)}</div>` : ''}
               </div>
             </a>

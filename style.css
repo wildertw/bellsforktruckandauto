@@ -4,6 +4,7 @@
   /* Brand Colors */
   --brand-primary: #dc3545;
   --brand-primary-dark: #c82333;
+  --brand-primary-on-dark: #ff5a67; /* brand red, light enough to read on black */
   --brand-secondary: #ffc107;
   --brand-dark: #1a1d23;
   --brand-light: #f8f9fa;
@@ -62,7 +63,7 @@ body {
 .nav-link.bfat-navlink {
   font-size: .88rem;
   letter-spacing: .07em;
-  color: #dc3545 !important;
+  color: var(--brand-primary-on-dark) !important;
   background: transparent !important;
   transition: background .25s ease, color .25s ease;
 }
@@ -789,6 +790,14 @@ html {
   .container li {
     max-width: 72ch;
   }
+
+  /* The width cap must not pull centered text to the left */
+  .container .text-center p,
+  .text-center > .container > p,
+  .container p.text-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* Disable costly blur on smaller devices */
@@ -1187,6 +1196,20 @@ html {
   border-radius: 4px;
 }
 
+/* background-color, not background: the shorthand wipes out the dropdown arrow */
+.inv-sort-select {
+  width: auto;
+  margin-left: auto;
+  background-color: #fff;
+  color: var(--brand-text);
+  border-color: #fff;
+  font-weight: 600;
+}
+.inv-intro { font-size: 1.05rem; color: #444; }
+
+/* Doc fee and total under the price on category page cards */
+.card-price-fees { font-size: .8rem; color: #555; margin-bottom: .5rem; }
+
 /* ── Inventory card responsive ── */
 @media (max-width: 768px) {
   .inv-row-body { flex-direction: column; }
@@ -1240,27 +1263,22 @@ html {
   background: #dc3545;
   color: #fff;
 }
-.sort-chip {
-  flex-shrink: 0;
-  padding: .4rem .9rem;
-  border-radius: 20px;
-  border: 1.5px solid #333;
-  background: #fff;
-  color: #333;
-  font-size: .82rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all .15s;
-  margin-left: auto;
-  -webkit-tap-highlight-color: transparent;
-}
-.sort-chip.active {
-  background: #333;
-  color: #fff;
-}
 @media (max-width: 767.98px) {
-  .mobile-filter-chips { display: flex; }
+  .mobile-filter-chips { display: flex; margin-bottom: 0; }
+  .filter-section { padding: .75rem; margin-bottom: .75rem; }
+  .inv-filter-bar { padding: .35rem .5rem .35rem .75rem; margin-bottom: .75rem; }
+  .inv-filter-bar { font-size: .88rem; letter-spacing: 0; white-space: nowrap; }
+  .inv-sort-select { font-size: 1rem; width: 9rem; }
+  .inv-intro { font-size: .95rem; }
+  /* Labels stay for screen readers; the placeholder and "Any Price" say it on screen */
+  .filter-section .form-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════

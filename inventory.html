@@ -550,10 +550,10 @@
   <main id="main">
 
     <!-- ── Page hero ── -->
-    <section class="py-4 bg-dark text-white">
+    <section class="py-3 py-md-4 bg-dark text-white">
       <div class="container">
-        <h1 class="fw-bold mb-1" style="font-size:1.6rem;">Vehicle Inventory</h1>
-        <p class="mb-0 opacity-75 small">Browse all available vehicles at Bells Fork Truck &amp; Auto — Greenville, NC</p>
+        <h1 class="fw-bold mb-0 mb-md-1" style="font-size:1.6rem;">Vehicle Inventory</h1>
+        <p class="mb-0 opacity-75 small d-none d-md-block">Browse all available vehicles at Bells Fork Truck &amp; Auto — Greenville, NC</p>
       </div>
     </section>
 
@@ -563,7 +563,7 @@
     <!-- Short on phones: the cars should start on the first screen. The longer intro sits
          below the list; the category buttons repeat the filter chips, so they show from tablet up. -->
     <div class="container mt-3 mt-md-4 mb-2 mb-md-3">
-      <p class="mb-2 mb-md-3" style="font-size:1.05rem;color:#444;">Used trucks, SUVs, diesel vehicles, and cars for sale in Greenville, NC. Every vehicle is inspected, and every price shows our $399 doc fee up front.</p>
+      <p class="mb-2 mb-md-3 inv-intro"><span class="d-none d-md-inline">Used trucks, SUVs, diesel vehicles, and cars for sale in Greenville, NC. Every vehicle is inspected, and every price shows our $399 doc fee up front.</span><span class="d-md-none">Every price shows our $399 doc fee up front.</span></p>
       <div class="d-none d-md-flex flex-wrap gap-2 mb-3">
         <a href="used-trucks-greenville-nc/" class="btn btn-outline-dark btn-sm">Trucks</a>
         <a href="used-suvs-greenville-nc/" class="btn btn-outline-dark btn-sm">SUVs</a>
@@ -573,7 +573,7 @@
     </div>
 
     <div id="inventory-view">
-      <section class="py-4" style="background:#f4f4f4;">
+      <section class="pt-2 pt-md-4 pb-4" style="background:#f4f4f4;">
         <div class="container">
 
           <!-- Mobile filter chips -->
@@ -583,13 +583,12 @@
             <button class="filter-chip" data-type="suv">SUVs</button>
             <button class="filter-chip" data-type="car">Cars</button>
             <button class="filter-chip" data-type="diesel">Diesel</button>
-            <button class="sort-chip" id="sortChip" data-sort="newest">Newest First</button>
           </div>
 
           <!-- Filter bar -->
           <div class="filter-section">
             <div class="row g-2 align-items-end">
-              <div class="col-12 col-md-4">
+              <div class="col-7 col-md-4">
                 <label for="searchVehicle" class="form-label fw-bold small text-uppercase mb-1">Search</label>
                 <input type="text" class="form-control form-control-sm" id="searchVehicle"
                        placeholder="Search make, model, color, stock #…">
@@ -604,7 +603,7 @@
                   <option value="diesel">Diesel Vehicles</option>
                 </select>
               </div>
-              <div class="col-md-3 d-none d-md-block">
+              <div class="col-5 col-md-3">
                 <label for="filterPrice" class="form-label fw-bold small text-uppercase mb-1">Price Range</label>
                 <select class="form-select form-select-sm" id="filterPrice">
                   <option value="all">Any Price</option>
@@ -631,7 +630,7 @@
               <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2z"/>
             </svg>
             <span id="vehicleCount">21 Vehicles Available</span>
-            <select class="form-select form-select-sm d-none d-md-inline-block" id="sortDropdown" style="width:auto;margin-left:auto;background:#dc3545;color:#fff;border-color:#dc3545;font-size:.82rem;font-weight:600;">
+            <select class="form-select form-select-sm inv-sort-select" id="sortDropdown" aria-label="Sort vehicles">
               <option value="newest">Newest First</option>
               <option value="priceLow">Price: Low to High</option>
               <option value="priceHigh">Price: High to Low</option>
@@ -1430,24 +1429,6 @@
       });
     });
 
-    // Mobile sort chip
-    const sortChip = document.getElementById('sortChip');
-    const sortModes = [
-      { key: 'newest', label: 'Newest First' },
-      { key: 'priceLow', label: 'Price: Low' },
-      { key: 'priceHigh', label: 'Price: High' },
-      { key: 'milesLow', label: 'Miles: Low' }
-    ];
-    let sortIdx = 0;
-    sortChip.addEventListener('click', () => {
-      sortIdx = (sortIdx + 1) % sortModes.length;
-      sortChip.textContent = sortModes[sortIdx].label;
-      sortChip.dataset.sort = sortModes[sortIdx].key;
-      sortChip.classList.add('active');
-      if (sortModes[sortIdx].key === 'newest') sortChip.classList.remove('active');
-      applyFilters();
-    });
-
     // Sync dropdown changes back to chips
     document.getElementById('filterType').addEventListener('change', () => {
       const val = document.getElementById('filterType').value;
@@ -1456,19 +1437,7 @@
       });
     });
 
-    // Desktop sort dropdown
-    const sortDropdown = document.getElementById('sortDropdown');
-    if (sortDropdown) {
-      sortDropdown.addEventListener('change', () => {
-        const sortChipEl = document.getElementById('sortChip');
-        if (sortChipEl) {
-          sortChipEl.dataset.sort = sortDropdown.value;
-          const label = sortDropdown.options[sortDropdown.selectedIndex].text;
-          sortChipEl.textContent = label;
-        }
-        applyFilters();
-      });
-    }
+    document.getElementById('sortDropdown').addEventListener('change', applyFilters);
   });
 
   async function loadVehicles() {
@@ -1521,9 +1490,7 @@
     const q     = document.getElementById('searchVehicle').value.trim().toLowerCase();
     const type  = document.getElementById('filterType').value;
     const price = document.getElementById('filterPrice').value;
-    const sortChip = document.getElementById('sortChip');
-    const sortDD = document.getElementById('sortDropdown');
-    const sortMode = sortDD ? sortDD.value : (sortChip ? sortChip.dataset.sort : 'newest');
+    const sortMode = document.getElementById('sortDropdown').value;
 
     const filtered = ALL_VEHICLES.filter(v => {
       const searchable = `${v.year} ${v.make} ${v.model} ${v.trim||''} ${v.description||''} ${v.vin||''} ${v.engine||''} ${v.drivetrain||''} ${v.exteriorColor||''} ${v.interiorColor||''} ${v.fuelType||''} ${v.stockNumber||''} ${v.type||''}`.toLowerCase();

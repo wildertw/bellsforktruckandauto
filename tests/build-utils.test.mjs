@@ -51,6 +51,9 @@ describe('normalizeVehicleText', () => {
     expect(normalizeVehicleText('bmw')).toBe('BMW');
     expect(normalizeVehicleText('gmc')).toBe('GMC');
     expect(normalizeVehicleText('ram')).toBe('RAM');
+    expect(normalizeVehicleText('gls')).toBe('GLS');
+    expect(normalizeVehicleText('Gle')).toBe('GLE');
+    expect(normalizeVehicleText('c-class')).toBe('C-Class');
   });
 
   it('keeps automotive acronyms uppercase', () => {

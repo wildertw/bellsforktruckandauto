@@ -34,6 +34,15 @@
     });
   }
 
+  // Same rule as blog-post.js: a bare YYYY-MM-DD is a calendar day, so read it as UTC
+  function formatDate(iso) {
+    const value = String(iso || '').trim();
+    const d = new Date(value);
+    if (!value || Number.isNaN(d.getTime())) return '';
+    const timeZone = /^\d{4}-\d{2}-\d{2}$/.test(value) ? 'UTC' : 'America/New_York';
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone });
+  }
+
   function renderPosts() {
     const filtered = activeCategory
       ? posts.filter((post) => (post.category || 'General') === activeCategory)
@@ -46,7 +55,7 @@
       .map((post) => `
         <div class="col-md-6 col-lg-4">
           <article class="home-blog-card">
-            <span>${post.category || 'General'} • ${post.status || 'draft'}</span>
+            <span>${[post.category || 'General', formatDate(post.publishedAt)].filter(Boolean).join(' • ')}</span>
             <h3>${post.title}</h3>
             <p>${post.excerpt || post.content?.replace(/<[^>]+>/g, '').slice(0, 120) || 'Read our latest update spotlighted for you.'}</p>
             <a href="/blog/${encodeURIComponent(post.slug)}">Read <strong>More</strong></a>
