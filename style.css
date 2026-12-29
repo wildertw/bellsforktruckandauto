@@ -1174,8 +1174,8 @@ html {
 }
 .inv-btn-details  { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
 .inv-btn-details:hover { background: var(--brand-primary-dark); color: #fff; }
-.inv-btn-inquiry  { background: #dc3545; color: #fff; border-color: #dc3545; }
-.inv-btn-inquiry:hover { background: #bb2d3b; color: #fff; }
+.inv-btn-inquiry  { background: #fff; color: #333; border-color: #767676; }
+.inv-btn-inquiry:hover { background: #333; color: #fff; }
 .inv-btn-financing{ background: #fff; color: #dc3545; border-color: #dc3545; }
 .inv-btn-financing:hover { background: #dc3545; color: #fff; }
 .inv-btn-carfax   { background: #fff; color: #1a5276; border-color: #1a5276; font-size: .78rem; }
@@ -1209,6 +1209,18 @@ html {
 
 /* Doc fee and total under the price on category page cards */
 .card-price-fees { font-size: .8rem; color: #555; margin-bottom: .5rem; }
+
+/* Desktop rows: the photo fills the full height of the row instead of leaving a gap below */
+@media (min-width: 768.02px) {
+  .inv-img-col { width: clamp(260px, 36%, 420px); min-height: 200px; }
+  .inv-img-col img { position: absolute; inset: 0; height: 100%; }
+  .inv-img-placeholder { height: 100%; }
+  /* Inquiry and CARFAX share a line, which keeps the row short enough to show the whole vehicle */
+  .inv-action-col { display: grid; grid-template-columns: 1fr 1fr; align-content: center; }
+  .inv-action-col > * { grid-column: 1 / -1; }
+  .inv-action-col > .inv-btn-inquiry:not(:last-child) { grid-column: 1; }
+  .inv-action-col > .inv-btn-inquiry + .inv-btn-carfax { grid-column: 2; }
+}
 
 /* ── Inventory card responsive ── */
 @media (max-width: 768px) {
@@ -1914,11 +1926,18 @@ html {
   margin: 0 auto;
 }
 
+/* ── Optional part of the trade-in form ── */
+.form-optional { border: 1px solid #ced4da; border-radius: 6px; }
+.form-optional > summary { padding: .85rem 1rem; font-weight: 700; cursor: pointer; }
+.form-optional > summary:focus-visible { outline: 2px solid #dc3545; outline-offset: 2px; }
+.form-optional > .form-optional-body { padding: .5rem 1rem 1rem; }
+
 /* ── Back-to-top button ── */
+/* On the left: chat owns the bottom-right corner. Clears the desktop CTA bar too. */
 .back-to-top {
   position: fixed;
-  bottom: 2rem;
-  right: 1.5rem;
+  bottom: 5rem;
+  left: 1.5rem;
   z-index: 1030;
   width: 44px;
   height: 44px;
@@ -1945,7 +1964,7 @@ html {
   background: #c82333;
 }
 @media (max-width: 767.98px) {
-  .back-to-top { bottom: 5rem; right: 1rem; }
+  .back-to-top { bottom: 7.5rem; left: 1rem; }
 }
 
 /* ── Desktop sticky CTA bar ── */
@@ -2056,15 +2075,17 @@ html {
 }
 .engage-prompt-close {
   position: absolute;
-  top: .5rem;
-  right: .75rem;
+  top: 0;
+  right: .25rem;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
-  font-size: 1.1rem;
-  color: #999;
+  font-size: 1.25rem;
+  color: #666;
   cursor: pointer;
   line-height: 1;
-  padding: .25rem;
+  padding: 0;
 }
 .engage-prompt-close:hover { color: #333; }
 .engage-prompt h4 {
@@ -2085,7 +2106,11 @@ html {
   border-radius: 8px;
 }
 @media (max-width: 767.98px) {
-  .engage-prompt { bottom: 5.5rem; right: 1rem; left: 1rem; max-width: none; }
+  /* One above .back-to-top, so the open prompt covers the button */
+  .engage-prompt { z-index: 1031; bottom: 7.5rem; right: 1rem; left: 1rem; max-width: none; padding: .75rem 1rem; }
+  .engage-prompt h4 { padding-right: 2rem; }
+  .engage-prompt p { display: none; }
+  .engage-prompt .btn { display: inline-flex; align-items: center; justify-content: center; flex: 1; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .back-to-top,

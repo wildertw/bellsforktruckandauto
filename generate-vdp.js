@@ -422,16 +422,11 @@ ${buildSchema(v)}
       padding: .8rem 1.25rem;
       font-weight: 700;
       font-size: .9rem;
+      background: #1a1d23;
       color: #fff;
       letter-spacing: .06em;
       text-transform: uppercase;
     }
-    /* Each section has its own accent color */
-    .vdp-section-header.tech   { background: #dc3545; }
-    .vdp-section-header.appear { background: #6f42c1; }
-    .vdp-section-header.perf   { background: #e87722; }
-    .vdp-section-header.admin  { background: #0d6efd; }
-    .vdp-section-header.desc   { background: #198754; }
 
     /* 2-column spec grid within each card */
     .vdp-spec-grid {
@@ -770,7 +765,6 @@ ${buildSchema(v)}
     @media (max-width: 767px) {
       .vdp-main-img { max-height: 56vw; }
       .vdp-features-grid { grid-template-columns: 1fr !important; }
-      .vdp-title-row .container { text-align: center; }
       .vdp-price-tag { margin-top: .5rem; }
       /* Swipe hint visible on mobile */
       .vdp-swipe-hint { display: block; }
@@ -878,7 +872,7 @@ ${vdpPubImages.length > 0 ? `      <div class="swiper vdp-gallery" style="border
               ${stock ? escapeHtml(stock) : ''}${stock && vinB64 ? ' &nbsp;|&nbsp; ' : ''}${vinB64 ? `<button class="vin-reveal-btn" data-vin="${vinB64}" onclick="revealVin(this)">&#128269; Click to see VIN</button>` : ''}
             </div>
           </div>
-          <div class="text-end">
+          <div class="text-md-end">
             <div class="vdp-price-label">Our Price</div>
             <div class="vdp-price-tag">${escapeHtml(price)}</div>
 ${totalWithFees ? `            <div class="vdp-price-fees">Doc Fees ${formatMoney(DOC_FEE)}</div>
@@ -900,7 +894,7 @@ ${v.monthlyPayment ? `            <div class="text-muted" style="font-size:.85re
           <!-- ══ Section 1: Primary Info (title row shows Year/Make/Model/Trim prominently above) ══ -->
           <!-- Quick-glance at-a-glance strip -->
           <div class="vdp-section" role="region" aria-label="Primary vehicle information">
-            <div class="vdp-section-header" style="background:#1a1d23;">
+            <div class="vdp-section-header">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h13A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5v-9zM1.5 3a.5.5 0 0 0-.5.5V7h1V3H1.5zm-1 4.5v2H2v-2H.5zm0 2.5v1.5a.5.5 0 0 0 .5.5H2v-2H.5zM15 13v-1.5h-1V13h.5a.5.5 0 0 0 .5-.5zM14 3v4h1V3.5a.5.5 0 0 0-.5-.5H14zm1 5h-1v2h1V8zm-1 2.5V13h1v-2.5H14zm-1 3h-1v-2h1V13zm-2 0h-1v-2h1V13zm-2 0H9v-2h1V13zm-2 0H7v-2h1V13zm-2 0H5v-2h1V13zm-2 0H3v-2h1V13zM0 8v2h1V8H0zm0-1V3h1V7H0zm2-4v4h1V3H2zm1 4V3h1V7H3zm1 0V3h1V7H4zm1 0V3h1V7H5zm1 0V3h1V7H6zm1 0V3h1V7H7zm1 0V3h1V7H8zm1 0V3h1V7H9zm1 0V3h1V7h-1zm1 0V3h1V7h-1zm1 0V3h1V7h-1zm1 0V3h1V7h-1zm0 1v2h1V8h-1zm0 3h-1V8h1v3zm-1-3v3h-1V8h1zm-1 3h-1V8h1v3zm-1-3v3H9V8h1zm-1 3H8V8h1v3zm-1-3v3H7V8h1zm-1 3H6V8h1v3zm-1-3v3H5V8h1zm-1 3H4V8h1v3zm-1-3v3H3V8h1zm-1 3H2V8h1v3zm-1-3v3H1V8h1zm-1 3H0V8h1v3z"/></svg>
               Vehicle Overview
             </div>
@@ -914,7 +908,7 @@ ${v.monthlyPayment ? `            <div class="text-muted" style="font-size:.85re
 
           <!-- ══ Section 2: Technical Specifications ══ -->
           <div class="vdp-section mt-4" role="region" aria-label="Technical specifications">
-            <div class="vdp-section-header tech">
+            <div class="vdp-section-header">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.932.727c-.243-.97-1.62-.97-1.864 0l-.071.286a.96.96 0 0 1-1.622.434l-.205-.211c-.695-.719-1.888-.03-1.613.931l.08.284a.96.96 0 0 1-1.186 1.187l-.284-.081c-.96-.275-1.65.918-.931 1.613l.211.205a.96.96 0 0 1-.434 1.622l-.286.071c-.97.243-.97 1.62 0 1.864l.286.071a.96.96 0 0 1 .434 1.622l-.211.205c-.719.695-.03 1.888.931 1.613l.284-.08a.96.96 0 0 1 1.187 1.187l-.081.283c-.275.96.918 1.65 1.613.931l.205-.211a.96.96 0 0 1 1.622.434l.071.286c.243.97 1.62.97 1.864 0l.071-.286a.96.96 0 0 1 1.622-.434l.205.211c.695.719 1.888.03 1.613-.931l-.08-.284a.96.96 0 0 1 1.187-1.186l.283.081c.96.275 1.65-.918.931-1.613l-.211-.205a.96.96 0 0 1 .434-1.622l.286-.071c.97-.243.97-1.62 0-1.864l-.286-.071a.96.96 0 0 1-.434-1.622l.211-.205c.719-.695.03-1.888-.931-1.613l-.284.08a.96.96 0 0 1-1.186-1.186l.081-.284c.275-.96-.918-1.65-1.613-.931l-.205.211a.96.96 0 0 1-1.622-.434L8.932.727zM8 12.997a4.998 4.998 0 1 1 0-9.995 4.998 4.998 0 0 1 0 9.996z"/></svg>
               Technical Specifications
             </div>
@@ -925,7 +919,7 @@ ${techSpecs.map(s => `              <div class="vdp-spec-item"><div class="vdp-s
 
           <!-- ══ Section 3: Appearance ══ -->
           <div class="vdp-section mt-4" role="region" aria-label="Appearance">
-            <div class="vdp-section-header appear">
+            <div class="vdp-section-header">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.354.646a1.207 1.207 0 0 0-1.708 0L8.5 3.793l-.646-.647a.5.5 0 1 0-.708.708L8.293 4.5 1.5 11.293A.5.5 0 0 0 1.354 12H.5a.5.5 0 0 0-.354.854l2 2a.5.5 0 0 0 .708 0l1.5-1.5a.5.5 0 0 0 0-.708L4 12.293l6.793-6.793 1.146 1.147a.5.5 0 0 0 .708-.708L12 5.793l3.354-3.354a1.207 1.207 0 0 0 0-1.707l-2-2z"/></svg>
               Appearance
             </div>
@@ -936,7 +930,7 @@ ${appearSpecs.map(s => `              <div class="vdp-spec-item"><div class="vdp
 
           <!-- ══ Section 4: Performance & Efficiency ══ -->
           <div class="vdp-section mt-4" role="region" aria-label="Performance and efficiency">
-            <div class="vdp-section-header perf">
+            <div class="vdp-section-header">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11a1 1 0 1 1 2 0v1a1 1 0 1 1-2 0v-1zm6-4a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0V7zM7 9a1 1 0 0 1 2 0v3a1 1 0 1 1-2 0V9z"/><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
               Performance &amp; Efficiency
             </div>
@@ -950,7 +944,7 @@ ${(v.mpgCity && v.mpgHighway) ? `            <!-- Visual MPG strip -->
                 <div class="vdp-mpg-unit">City MPG</div>
               </div>
               <div class="vdp-mpg-box" style="flex:0 0 auto;padding:1.1rem 1.5rem;display:flex;align-items:center;border-right:1px solid #f2f2f2;">
-                <svg width="30" height="30" fill="#e87722" viewBox="-5.99 0 122.88 122.88" aria-hidden="true"><path d="M99.06,20.2c0.27,0.13,0.51,0.3,0.74,0.52c0.06,0.06,0.11,0.12,0.16,0.18c2.89,2.29,5.78,4.88,7.88,8 c2.32,3.45,3.61,7.44,2.83,12.17c-0.33,1.98-1.08,3.71-2.22,5.24c-0.82,1.09-1.82,2.05-3,2.89c-0.06,1.53-0.08,3.03-0.08,4.52 c0.01,1.91,0.07,3.88,0.18,5.9c0.25,4.74,0.96,9.52,1.67,14.26c0.76,5.1,1.52,10.16,1.72,15.43c0.27,6.75-0.53,12.3-2.76,16.22 c-2.48,4.38-6.51,6.72-12.45,6.51v0c-7.09-0.13-11.45-4.11-13.42-11.46c-1.72-6.43-1.46-15.61,0.49-27.16 c-0.06-9.15-1.25-16.08-3.61-20.75c-1.54-3.05-3.63-5.07-6.27-6.03v59.91c0.86,0.41,1.64,0.97,2.3,1.64 c1.52,1.52,2.47,3.63,2.47,5.95v5.98c0,1.51-1.23,2.74-2.74,2.74H2.74c-1.51,0-2.74-1.23-2.74-2.74v-5.98 c0-2.32,0.95-4.42,2.47-5.95c0.47-0.47,1-0.89,1.57-1.24V14.52c0-4,1.63-7.63,4.26-10.26C10.93,1.63,14.56,0,18.56,0h37.78 C60.35,0,64,1.64,66.64,4.28c2.64,2.64,4.28,6.29,4.28,10.31v26.36c4.86,1.06,8.57,4.17,11.15,9.27 c2.77,5.47,4.15,13.31,4.19,23.46c0,0.16-0.01,0.32-0.04,0.47l0.01,0c-1.85,10.87-2.15,19.35-0.63,25.02 c1.27,4.77,3.95,7.35,8.24,7.41l0.05,0v0c3.66,0.12,6.09-1.22,7.52-3.75c1.69-2.98,2.28-7.55,2.05-13.31 c-0.19-4.88-0.94-9.85-1.68-14.85c-0.72-4.82-1.44-9.68-1.71-14.78c-0.11-2.01-0.17-4.06-0.18-6.18c-0.01-1.68,0.02-3.34,0.09-4.97 c-5.11-4.48-8.22-8.96-9.18-13.42c-0.91-4.23,0.05-8.29,3-12.17c-2.25-1.54-4.54-2.8-6.86-3.81c-3.17-1.38-6.43-2.31-9.75-2.85 c-1.49-0.24-2.5-1.65-2.26-3.14c0.24-1.49,1.65-2.5,3.14-2.26c3.76,0.61,7.45,1.66,11.06,3.23C92.54,15.82,95.85,17.75,99.06,20.2 L99.06,20.2z M65.44,44.23c-0.12-0.34-0.18-0.7-0.15-1.08c0.02-0.27,0.07-0.52,0.15-0.76v-27.8c0-2.5-1.03-4.78-2.68-6.43 c-1.65-1.65-3.93-2.68-6.43-2.68H18.56c-2.48,0-4.74,1.02-6.38,2.66c-1.64,1.64-2.66,3.9-2.66,6.38v91.22h55.92V44.23L65.44,44.23z M68.42,111.46c-0.08,0.01-0.15,0.01-0.23,0.01H7.26c-0.34,0.15-0.65,0.36-0.91,0.62c-0.53,0.53-0.86,1.26-0.86,2.07v3.24h64.73 v-3.24c0-0.8-0.33-1.53-0.86-2.07C69.09,111.82,68.77,111.61,68.42,111.46L68.42,111.46z M23.04,13.74h29.44 c1.53,0,2.92,0.62,3.92,1.63c0.07,0.07,0.14,0.14,0.2,0.22c0.89,0.99,1.43,2.29,1.43,3.7v18.78c0,1.53-0.62,2.92-1.63,3.92 c-1,1-2.39,1.63-3.92,1.63H23.04c-1.52,0-2.9-0.63-3.91-1.63l-0.01,0.01c-1-1-1.63-2.39-1.63-3.92V19.29 c0-1.53,0.62-2.92,1.63-3.92c0.07-0.07,0.14-0.14,0.22-0.2C20.33,14.28,21.63,13.74,23.04,13.74L23.04,13.74z M52.48,19.22H23.04 c-0.01,0-0.02,0-0.02,0L23,19.24c-0.01,0.01-0.02,0.03-0.02,0.04v18.78c0,0.01,0.01,0.03,0.02,0.04L23,38.12L23,38.12 c0.01,0.01,0.02,0.01,0.04,0.01h29.44c0.01,0,0.03-0.01,0.04-0.02c0.01-0.01,0.02-0.03,0.02-0.04V19.29c0-0.01,0-0.02,0-0.02 l-0.02-0.02C52.51,19.23,52.5,19.22,52.48,19.22L52.48,19.22z M98.15,26.5c-1.91,2.56-2.55,5.12-1.99,7.7 c0.67,3.12,3,6.44,6.88,9.95c0.39-0.35,0.74-0.72,1.03-1.11c0.61-0.81,1.02-1.76,1.19-2.84c0.52-3.16-0.37-5.87-1.97-8.25 C101.97,29.97,100.13,28.16,98.15,26.5L98.15,26.5z"/></svg>
+                <svg width="30" height="30" fill="#1a1d23" viewBox="-5.99 0 122.88 122.88" aria-hidden="true"><path d="M99.06,20.2c0.27,0.13,0.51,0.3,0.74,0.52c0.06,0.06,0.11,0.12,0.16,0.18c2.89,2.29,5.78,4.88,7.88,8 c2.32,3.45,3.61,7.44,2.83,12.17c-0.33,1.98-1.08,3.71-2.22,5.24c-0.82,1.09-1.82,2.05-3,2.89c-0.06,1.53-0.08,3.03-0.08,4.52 c0.01,1.91,0.07,3.88,0.18,5.9c0.25,4.74,0.96,9.52,1.67,14.26c0.76,5.1,1.52,10.16,1.72,15.43c0.27,6.75-0.53,12.3-2.76,16.22 c-2.48,4.38-6.51,6.72-12.45,6.51v0c-7.09-0.13-11.45-4.11-13.42-11.46c-1.72-6.43-1.46-15.61,0.49-27.16 c-0.06-9.15-1.25-16.08-3.61-20.75c-1.54-3.05-3.63-5.07-6.27-6.03v59.91c0.86,0.41,1.64,0.97,2.3,1.64 c1.52,1.52,2.47,3.63,2.47,5.95v5.98c0,1.51-1.23,2.74-2.74,2.74H2.74c-1.51,0-2.74-1.23-2.74-2.74v-5.98 c0-2.32,0.95-4.42,2.47-5.95c0.47-0.47,1-0.89,1.57-1.24V14.52c0-4,1.63-7.63,4.26-10.26C10.93,1.63,14.56,0,18.56,0h37.78 C60.35,0,64,1.64,66.64,4.28c2.64,2.64,4.28,6.29,4.28,10.31v26.36c4.86,1.06,8.57,4.17,11.15,9.27 c2.77,5.47,4.15,13.31,4.19,23.46c0,0.16-0.01,0.32-0.04,0.47l0.01,0c-1.85,10.87-2.15,19.35-0.63,25.02 c1.27,4.77,3.95,7.35,8.24,7.41l0.05,0v0c3.66,0.12,6.09-1.22,7.52-3.75c1.69-2.98,2.28-7.55,2.05-13.31 c-0.19-4.88-0.94-9.85-1.68-14.85c-0.72-4.82-1.44-9.68-1.71-14.78c-0.11-2.01-0.17-4.06-0.18-6.18c-0.01-1.68,0.02-3.34,0.09-4.97 c-5.11-4.48-8.22-8.96-9.18-13.42c-0.91-4.23,0.05-8.29,3-12.17c-2.25-1.54-4.54-2.8-6.86-3.81c-3.17-1.38-6.43-2.31-9.75-2.85 c-1.49-0.24-2.5-1.65-2.26-3.14c0.24-1.49,1.65-2.5,3.14-2.26c3.76,0.61,7.45,1.66,11.06,3.23C92.54,15.82,95.85,17.75,99.06,20.2 L99.06,20.2z M65.44,44.23c-0.12-0.34-0.18-0.7-0.15-1.08c0.02-0.27,0.07-0.52,0.15-0.76v-27.8c0-2.5-1.03-4.78-2.68-6.43 c-1.65-1.65-3.93-2.68-6.43-2.68H18.56c-2.48,0-4.74,1.02-6.38,2.66c-1.64,1.64-2.66,3.9-2.66,6.38v91.22h55.92V44.23L65.44,44.23z M68.42,111.46c-0.08,0.01-0.15,0.01-0.23,0.01H7.26c-0.34,0.15-0.65,0.36-0.91,0.62c-0.53,0.53-0.86,1.26-0.86,2.07v3.24h64.73 v-3.24c0-0.8-0.33-1.53-0.86-2.07C69.09,111.82,68.77,111.61,68.42,111.46L68.42,111.46z M23.04,13.74h29.44 c1.53,0,2.92,0.62,3.92,1.63c0.07,0.07,0.14,0.14,0.2,0.22c0.89,0.99,1.43,2.29,1.43,3.7v18.78c0,1.53-0.62,2.92-1.63,3.92 c-1,1-2.39,1.63-3.92,1.63H23.04c-1.52,0-2.9-0.63-3.91-1.63l-0.01,0.01c-1-1-1.63-2.39-1.63-3.92V19.29 c0-1.53,0.62-2.92,1.63-3.92c0.07-0.07,0.14-0.14,0.22-0.2C20.33,14.28,21.63,13.74,23.04,13.74L23.04,13.74z M52.48,19.22H23.04 c-0.01,0-0.02,0-0.02,0L23,19.24c-0.01,0.01-0.02,0.03-0.02,0.04v18.78c0,0.01,0.01,0.03,0.02,0.04L23,38.12L23,38.12 c0.01,0.01,0.02,0.01,0.04,0.01h29.44c0.01,0,0.03-0.01,0.04-0.02c0.01-0.01,0.02-0.03,0.02-0.04V19.29c0-0.01,0-0.02,0-0.02 l-0.02-0.02C52.51,19.23,52.5,19.22,52.48,19.22L52.48,19.22z M98.15,26.5c-1.91,2.56-2.55,5.12-1.99,7.7 c0.67,3.12,3,6.44,6.88,9.95c0.39-0.35,0.74-0.72,1.03-1.11c0.61-0.81,1.02-1.76,1.19-2.84c0.52-3.16-0.37-5.87-1.97-8.25 C101.97,29.97,100.13,28.16,98.15,26.5L98.15,26.5z"/></svg>
               </div>
               <div class="vdp-mpg-box">
                 <div class="vdp-mpg-num">${v.mpgHighway}</div>
@@ -962,7 +956,7 @@ ${(v.mpgCity && v.mpgHighway) ? `            <!-- Visual MPG strip -->
 
           <!-- ══ Section 5: Administrative Details ══ -->
           <div class="vdp-section mt-4" role="region" aria-label="Administrative details">
-            <div class="vdp-section-header admin">
+            <div class="vdp-section-header">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3A1.5 1.5 0 0 0 1 4.5v.793c.026.009.051.02.076.032L7.674 8.51c.206.1.446.1.652 0l6.598-3.185A.755.755 0 0 1 15 5.293V4.5A1.5 1.5 0 0 0 13.5 3h-11z"/><path d="M15 6.954 8.978 9.86a2.25 2.25 0 0 1-1.956 0L1 6.954V11.5A1.5 1.5 0 0 0 2.5 13h11a1.5 1.5 0 0 0 1.5-1.5V6.954z"/></svg>
               Administrative Details
             </div>
@@ -987,7 +981,7 @@ ${v.features.map(f => `              <div class="vdp-feature-item">${escapeHtml(
 
 ${(v.mechanical && v.mechanical.length > 0) ? `          <!-- Mechanical -->
           <div class="vdp-specs mt-4">
-            <h2 class="vdp-specs-title" style="background:#333;">Mechanical</h2>
+            <h2 class="vdp-specs-title" style="background:#1a1d23;">Mechanical</h2>
             <div class="p-3" style="background:#fff;">
               <ul class="list-unstyled mb-0" style="font-size:.9rem;color:#444;">
 ${v.mechanical.map(m => `                <li class="py-1">${escapeHtml(m)}</li>`).join('\n')}
@@ -997,7 +991,7 @@ ${v.mechanical.map(m => `                <li class="py-1">${escapeHtml(m)}</li>`
 
 ${(v.exterior && v.exterior.length > 0) ? `          <!-- Exterior -->
           <div class="vdp-specs mt-4">
-            <h2 class="vdp-specs-title" style="background:#333;">Exterior</h2>
+            <h2 class="vdp-specs-title" style="background:#1a1d23;">Exterior</h2>
             <div class="p-3" style="background:#fff;">
               <ul class="list-unstyled mb-0" style="font-size:.9rem;color:#444;">
 ${v.exterior.map(e => `                <li class="py-1">${escapeHtml(e)}</li>`).join('\n')}
@@ -1007,7 +1001,7 @@ ${v.exterior.map(e => `                <li class="py-1">${escapeHtml(e)}</li>`).
 
 ${(v.entertainment && v.entertainment.length > 0) ? `          <!-- Entertainment -->
           <div class="vdp-specs mt-4">
-            <h2 class="vdp-specs-title" style="background:#333;">Entertainment</h2>
+            <h2 class="vdp-specs-title" style="background:#1a1d23;">Entertainment</h2>
             <div class="p-3" style="background:#fff;">
               <ul class="list-unstyled mb-0" style="font-size:.9rem;color:#444;">
 ${v.entertainment.map(e => `                <li class="py-1">${escapeHtml(e)}</li>`).join('\n')}
@@ -1017,7 +1011,7 @@ ${v.entertainment.map(e => `                <li class="py-1">${escapeHtml(e)}</l
 
 ${(v.interior && v.interior.length > 0) ? `          <!-- Interior -->
           <div class="vdp-specs mt-4">
-            <h2 class="vdp-specs-title" style="background:#333;">Interior</h2>
+            <h2 class="vdp-specs-title" style="background:#1a1d23;">Interior</h2>
             <div class="p-3" style="background:#fff;">
               <ul class="list-unstyled mb-0" style="font-size:.9rem;color:#444;">
 ${v.interior.map(i => `                <li class="py-1">${escapeHtml(i)}</li>`).join('\n')}
@@ -1027,7 +1021,7 @@ ${v.interior.map(i => `                <li class="py-1">${escapeHtml(i)}</li>`).
 
           <!-- ══ Section 6: Vehicle Description ══ -->
           <div class="vdp-section mt-4" role="region" aria-label="Vehicle description">
-            <div class="vdp-section-header desc">
+            <div class="vdp-section-header">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5z"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5L9.5 0zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/></svg>
               About This Vehicle
             </div>

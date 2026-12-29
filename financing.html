@@ -1500,7 +1500,39 @@
   <input type="hidden" name="request_type" value="Trade-In">
 
   <fieldset class="mb-4">
-    <legend class="h6 fw-bold mb-3">1) Contact Information</legend>
+    <legend class="h6 fw-bold mb-3">1) Your Current Vehicle (Trade / Sell / Consign)</legend>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label for="app-tradein-current_vehicle" class="form-label fw-bold small text-uppercase">Year / Make / Model</label>
+        <input type="text" class="form-control" id="app-tradein-current_vehicle" name="current_vehicle" placeholder="2016 Toyota Camry SE">
+      </div>
+      <div class="col-md-6">
+        <label for="app-tradein-current_vin" class="form-label fw-bold small text-uppercase">VIN (Optional)</label>
+        <input type="text" class="form-control" id="app-tradein-current_vin" name="current_vin" placeholder="4T1...">
+      </div>
+      <div class="col-md-4">
+        <label for="app-tradein-mileage" class="form-label fw-bold small text-uppercase">Mileage</label>
+        <input type="number" class="form-control" id="app-tradein-mileage" name="mileage" min="0" step="1" placeholder="98000">
+      </div>
+      <div class="col-md-4">
+        <label for="app-tradein-condition" class="form-label fw-bold small text-uppercase">Condition</label>
+        <select class="form-select" id="app-tradein-condition" name="condition">
+          <option value="" selected>Prefer not to say</option>
+          <option>Excellent</option>
+          <option>Good</option>
+          <option>Fair</option>
+          <option>Poor</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label for="app-tradein-payoff_amount" class="form-label fw-bold small text-uppercase">Loan Payoff Amount (If Any)</label>
+        <input type="number" class="form-control" id="app-tradein-payoff_amount" name="payoff_amount" min="0" step="1" placeholder="0">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="mb-4">
+    <legend class="h6 fw-bold mb-3">2) Contact Information</legend>
     <div class="row g-3">
       <div class="col-md-6">
         <label for="app-tradein-first_name" class="form-label fw-bold small text-uppercase">First Name</label>
@@ -1545,8 +1577,11 @@
     </div>
   </fieldset>
 
+  <details class="form-optional mb-4">
+    <summary>Add more details (optional)</summary>
+    <div class="form-optional-body">
   <fieldset class="mb-4">
-    <legend class="h6 fw-bold mb-3">2) Address</legend>
+    <legend class="h6 fw-bold mb-3">Address</legend>
     <div class="row g-3">
       <div class="col-12">
         <label for="app-tradein-street" class="form-label fw-bold small text-uppercase">Street Address</label>
@@ -1621,7 +1656,7 @@
   </fieldset>
 
   <fieldset class="mb-4">
-    <legend class="h6 fw-bold mb-3">3) Vehicle You're Interested In</legend>
+    <legend class="h6 fw-bold mb-3">Vehicle You're Interested In</legend>
     <div class="row g-3">
       <div class="col-md-6">
         <label for="app-tradein-interest_vehicle" class="form-label fw-bold small text-uppercase">Year / Make / Model</label>
@@ -1643,7 +1678,7 @@
   </fieldset>
 
   <fieldset class="mb-4">
-    <legend class="h6 fw-bold mb-3">4) Budget & Qualification (Optional)</legend>
+    <legend class="h6 fw-bold mb-3">Budget & Qualification (Optional)</legend>
     <div class="row g-3">
       <div class="col-md-4">
         <label for="app-tradein-monthly_budget" class="form-label fw-bold small text-uppercase">Target Monthly Payment</label>
@@ -1684,38 +1719,8 @@
       We’ll confirm any sensitive details by phone if needed.
     </p>
   </fieldset>
-
-  <fieldset class="mb-4">
-    <legend class="h6 fw-bold mb-3">5) Your Current Vehicle (Trade / Sell / Consign)</legend>
-    <div class="row g-3">
-      <div class="col-md-6">
-        <label for="app-tradein-current_vehicle" class="form-label fw-bold small text-uppercase">Year / Make / Model</label>
-        <input type="text" class="form-control" id="app-tradein-current_vehicle" name="current_vehicle" placeholder="2016 Toyota Camry SE">
-      </div>
-      <div class="col-md-6">
-        <label for="app-tradein-current_vin" class="form-label fw-bold small text-uppercase">VIN (Optional)</label>
-        <input type="text" class="form-control" id="app-tradein-current_vin" name="current_vin" placeholder="4T1...">
-      </div>
-      <div class="col-md-4">
-        <label for="app-tradein-mileage" class="form-label fw-bold small text-uppercase">Mileage</label>
-        <input type="number" class="form-control" id="app-tradein-mileage" name="mileage" min="0" step="1" placeholder="98000">
-      </div>
-      <div class="col-md-4">
-        <label for="app-tradein-condition" class="form-label fw-bold small text-uppercase">Condition</label>
-        <select class="form-select" id="app-tradein-condition" name="condition">
-          <option value="" selected>Prefer not to say</option>
-          <option>Excellent</option>
-          <option>Good</option>
-          <option>Fair</option>
-          <option>Poor</option>
-        </select>
-      </div>
-      <div class="col-md-4">
-        <label for="app-tradein-payoff_amount" class="form-label fw-bold small text-uppercase">Loan Payoff Amount (If Any)</label>
-        <input type="number" class="form-control" id="app-tradein-payoff_amount" name="payoff_amount" min="0" step="1" placeholder="0">
-      </div>
     </div>
-  </fieldset>
+  </details>
 
   <div class="mb-4">
     <label for="app-tradein-notes" class="form-label fw-bold small text-uppercase">Additional Notes</label>
@@ -2092,7 +2097,7 @@
           <h5 class="fw-bold text-white mb-3 pb-2" style="border-bottom:1px solid #444;">Contact Information</h5>
 
           <div class="d-flex gap-3 align-items-start mb-3">
-            <div style="width:38px;height:38px;border-radius:50%;background:#3a7bd5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="width:38px;height:38px;border-radius:50%;background:#dc3545;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" viewBox="0 0 16 16">
                 <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
               </svg>
@@ -2107,7 +2112,7 @@
           </div>
 
           <div class="d-flex gap-3 align-items-start mb-4">
-            <div style="width:38px;height:38px;border-radius:50%;background:#3a7bd5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="width:38px;height:38px;border-radius:50%;background:#dc3545;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" viewBox="0 0 16 16">
                 <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
               </svg>
