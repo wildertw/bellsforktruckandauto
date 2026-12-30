@@ -1,6 +1,76 @@
 {
-  "lastUpdated": "2026-12-29T15:37:07.759Z",
+  "lastUpdated": "2026-12-30T15:17:27.327Z",
   "vehicles": [
+    {
+      "vin": "2C3CDXGJ6LH126800",
+      "stockNumber": "03562BF",
+      "year": 2020,
+      "make": "Dodge",
+      "model": "Charger",
+      "trim": "Scat Pack",
+      "engine": "6.4L 392 HEMI V8",
+      "transmission": "Automatic",
+      "drivetrain": "RWD",
+      "fuelType": "Gasoline",
+      "mpgCity": null,
+      "mpgHighway": null,
+      "mileage": 126833,
+      "price": 24995,
+      "type": "Car",
+      "exteriorColor": "Burgundy",
+      "interiorColor": "Black",
+      "description": "2020 Dodge Charger Scat Pack in burgundy with black cloth sport seats. 6.4L 392 HEMI V8, automatic transmission, launch control, drive modes, paddle shifters, touchscreen infotainment, backup camera, rear parking sensors, dual-zone climate control, remote start, push-button start, rear spoiler, and alloy wheels. Clean title. Financing available. Bells Fork Truck and Auto, 3840 Charles Blvd, Greenville, NC 27858. Message us or call (252) 496-0005 to schedule your test drive.",
+      "features": [
+        "392 HEMI V8",
+        "Scat Pack",
+        "Launch Control",
+        "Drive Modes",
+        "Backup Camera",
+        "Rear Parking Sensors",
+        "Touchscreen Infotainment",
+        "Bluetooth",
+        "Dual-Zone Climate Control",
+        "Remote Start",
+        "Push-Button Start",
+        "Paddle Shifters",
+        "Rear Spoiler",
+        "Alloy Wheels",
+        "Clean Title",
+        "Financing Available"
+      ],
+      "status": "available",
+      "badge": "",
+      "featured": false,
+      "condition": "Used",
+      "titleState": "Clean",
+      "warranty": "Extended Warranty Available",
+      "cylinders": "8",
+      "doors": "4D",
+      "images": [
+        "blob:03562BF-01.jpg",
+        "blob:03562BF-02.jpg",
+        "blob:03562BF-03.jpg",
+        "blob:03562BF-04.jpg",
+        "blob:03562BF-05.jpg",
+        "blob:03562BF-06.jpg",
+        "blob:03562BF-07.jpg",
+        "blob:03562BF-08.jpg",
+        "blob:03562BF-09.jpg",
+        "blob:03562BF-10.jpg",
+        "blob:03562BF-11.jpg",
+        "blob:03562BF-12.jpg",
+        "blob:03562BF-13.jpg",
+        "blob:03562BF-14.jpg",
+        "blob:03562BF-15.jpg",
+        "blob:03562BF-16.jpg",
+        "blob:03562BF-17.jpg"
+      ],
+      "dateAdded": "2026-12-30",
+      "paintCode": "",
+      "oem_scan": null,
+      "photo_roles": [],
+      "color_display": null
+    },
     {
       "vin": "4JGFF8GE1LA186750",
       "stockNumber": "03546BF",
@@ -66,7 +136,7 @@
         "blob:03546BF-16.jpg",
         "blob:03546BF-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -140,7 +210,7 @@
         "blob:03561BF-18.jpg",
         "blob:03561BF-19.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -204,7 +274,7 @@
         "blob:03572BF-15.jpg",
         "blob:03572BF-16.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -270,7 +340,7 @@
         "blob:03579-15.jpg",
         "blob:03579-16.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -333,7 +403,7 @@
         "blob:03424BF-16.jpg",
         "blob:03424BF-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -398,7 +468,7 @@
         "blob:03502-18.jpg",
         "blob:03502-19.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -464,7 +534,7 @@
         "blob:03584-19.jpg",
         "blob:03584-20.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -505,7 +575,7 @@
         "blob:03035-04.jpg",
         "blob:03035-05.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -554,7 +624,7 @@
         "blob:03583BF-12.jpg",
         "blob:03583BF-13.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -609,7 +679,7 @@
         "blob:03551BF-18.jpg",
         "blob:03551BF-19.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -660,7 +730,7 @@
         "blob:03540-14.jpg",
         "blob:03540-15.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -713,7 +783,7 @@
         "blob:03534BF-16.jpg",
         "blob:03534BF-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -769,7 +839,7 @@
         "blob:03511-19.jpg",
         "blob:03511-20.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -825,7 +895,7 @@
         "blob:03408BF-19.jpg",
         "blob:03408BF-20.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -878,7 +948,7 @@
         "blob:03370-16.jpg",
         "blob:03370-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -935,7 +1005,7 @@
         "blob:03210BF-20.jpg",
         "blob:03210BF-21.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -988,7 +1058,7 @@
         "blob:03493-16.jpg",
         "blob:03493-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1042,7 +1112,7 @@
         "blob:03466BF-17.jpg",
         "blob:03466BF-18.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1097,7 +1167,7 @@
         "blob:03471-18.jpg",
         "blob:03471-19.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1149,7 +1219,7 @@
         "blob:03474BF-15.jpg",
         "blob:03474BF-16.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1200,7 +1270,7 @@
         "blob:03262BF-14.jpg",
         "blob:03262BF-15.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1258,7 +1328,7 @@
         "blob:03458BF-21.jpg",
         "blob:03458BF-22.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1310,7 +1380,7 @@
         "blob:02223-15.jpg",
         "blob:02223-16.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1368,7 +1438,7 @@
         "blob:03480BF-21.jpg",
         "blob:03480BF-22.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1425,7 +1495,7 @@
         "blob:03429BF-20.jpg",
         "blob:03429BF-21.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1478,7 +1548,7 @@
         "blob:03238BF-16.jpg",
         "blob:03238BF-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1534,7 +1604,7 @@
         "blob:03336-19.jpg",
         "blob:03336-20.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1593,7 +1663,7 @@
         "blob:03334BF-22.jpg",
         "blob:03334BF-23.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1650,7 +1720,7 @@
         "blob:03293BF-20.jpg",
         "blob:03293BF-21.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1705,7 +1775,7 @@
         "blob:03274BF-18.jpg",
         "blob:03274BF-19.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1759,7 +1829,7 @@
         "blob:03309BF-17.jpg",
         "blob:03309BF-18.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1814,7 +1884,7 @@
         "blob:03275BF-18.jpg",
         "blob:03275BF-19.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1863,7 +1933,7 @@
         "blob:03283BF-12.jpg",
         "blob:03283BF-13.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1915,7 +1985,7 @@
         "blob:1GKS1CKJXKR296127-15.jpg",
         "blob:1GKS1CKJXKR296127-16.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -1968,7 +2038,7 @@
         "blob:02942BF-16.jpg",
         "blob:02942BF-17.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
@@ -2035,7 +2105,7 @@
         "VEHICLE-1GTP9EED1MZ234288-13.jpg",
         "VEHICLE-1GTP9EED1MZ234288-14.jpg"
       ],
-      "dateAdded": "2026-12-29",
+      "dateAdded": "2026-12-30",
       "paintCode": "",
       "oem_scan": null,
       "photo_roles": [],
